@@ -29,7 +29,7 @@ CORS_ALLOWED_ORIGINS=https://web.example.com
 
 ## Opsi 1: Binary Release
 
-Download binary dari [GitHub Releases](https://github.com/hexaflate/hexaflate/releases).
+Download binary dari [GitHub Releases](https://portal.hexaflate.com/server-releases).
 
 Jalankan via terminal console atau powershell:
 
@@ -116,5 +116,5 @@ sudo ufw allow 7630/tcp
 ```
 
 ## Langkah Selanjutnya
-1. [Setup Cloudflare Tunnel](Panduan-Setup-Cloudflare-Tunnel) atau [Nginx Proxy Manager](Panduan-Setup-Nginx-Proxy-Manager)
-2. [Build Aplikasi](Panduan-Build-Aplikasi-Hexaflate)
+1. [Setup Cloudflare Tunnel](07-Panduan-Setup-Cloudflare-Tunnel) atau [Nginx Proxy Manager](08-Panduan-Setup-Nginx-Proxy-Manager)
+2. [Build Aplikasi](11-Panduan-Build-Aplikasi-Hexaflate)

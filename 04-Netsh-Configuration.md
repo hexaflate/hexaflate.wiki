@@ -55,7 +55,7 @@ telnet localhost 1433
 Test-NetConnection -ComputerName localhost -Port 1433
 ```
 
-Jika SQL Server ada di komputer yang sama dengan Docker, Anda tidak perlu netsh. Lihat [Panduan Koneksi SQL Server dari Docker](Panduan-Koneksi-SQL-Server-dari-Docker) untuk skenario lainnya.
+Jika SQL Server ada di komputer yang sama dengan Docker, Anda tidak perlu netsh. Lihat [Panduan Koneksi SQL Server dari Docker](02-Panduan-Koneksi-SQL-Server-dari-Docker) untuk skenario lainnya.
 
 ---
 
@@ -197,6 +197,6 @@ netsh advfirewall firewall delete rule name="SQL Port Forward"
 
 ## Referensi
 
-- [Panduan Koneksi SQL Server dari Docker](Panduan-Koneksi-SQL-Server-dari-Docker) - Panduan lengkap semua skenario
-- [Socat Configuration](Socat-Configuration) - Alternatif untuk Linux
-- [Panduan Setup Backend](Panduan-Setup-Backend-Hexaflate) - Setup backend Hexaflate
+- [Panduan Koneksi SQL Server dari Docker](02-Panduan-Koneksi-SQL-Server-dari-Docker) - Panduan lengkap semua skenario
+- [Socat Configuration](05-Socat-Configuration) - Alternatif untuk Linux
+- [Panduan Setup Backend](06-Panduan-Setup-Backend-Hexaflate) - Setup backend Hexaflate

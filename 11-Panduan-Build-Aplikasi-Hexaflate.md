@@ -221,5 +221,5 @@ Catatan: File build akan kedaluwarsa setelah 7 hari. Pastikan download sebelum e
 
 ## Referensi
 
-- [Panduan Setup Backend](Panduan-Setup-Backend-Hexaflate) - Setup backend Hexaflate
-- [Panduan Web Report Deployment](Panduan-Web-Report-Deployment) - Deploy web report
+- [Panduan Setup Backend](06-Panduan-Setup-Backend-Hexaflate) - Setup backend Hexaflate
+- [Panduan Web Report Deployment](Home) - Deploy web report

@@ -65,7 +65,7 @@ nc -zv 127.0.0.1 1433
 docker exec -it hexaflate nc -zv 172.17.0.1 1433
 ```
 
-Jika SQL Server ada di komputer yang sama dengan Docker, Anda tidak perlu socat. Lihat [Panduan Koneksi SQL Server dari Docker](Panduan-Koneksi-SQL-Server-dari-Docker) untuk skenario lainnya.
+Jika SQL Server ada di komputer yang sama dengan Docker, Anda tidak perlu socat. Lihat [Panduan Koneksi SQL Server dari Docker](02-Panduan-Koneksi-SQL-Server-dari-Docker) untuk skenario lainnya.
 
 ---
 
@@ -301,7 +301,7 @@ Solusi: Jalankan dengan sudo karena port 1433 di bawah 1024.
 
 ## Referensi
 
-- [Panduan Koneksi SQL Server dari Docker](Panduan-Koneksi-SQL-Server-dari-Docker) - Panduan lengkap semua skenario
-- [Netsh Configuration](Netsh-Configuration) - Alternatif untuk Windows
-- [Cek Docker Bridge IP](Cek-Docker-Bridge-IP) - Mendapatkan bridge IP
-- [Panduan Setup Backend](Panduan-Setup-Backend-Hexaflate) - Setup backend Hexaflate
+- [Panduan Koneksi SQL Server dari Docker](02-Panduan-Koneksi-SQL-Server-dari-Docker) - Panduan lengkap semua skenario
+- [Netsh Configuration](04-Netsh-Configuration) - Alternatif untuk Windows
+- [Cek Docker Bridge IP](03-Cek-Docker-Bridge-IP) - Mendapatkan bridge IP
+- [Panduan Setup Backend](06-Panduan-Setup-Backend-Hexaflate) - Setup backend Hexaflate

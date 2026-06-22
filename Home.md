@@ -154,9 +154,11 @@ Backend Hexaflate berjalan sebagai Docker container yang terhubung ke:
 
 Untuk memulai setup Hexaflate, ikuti panduan berikut secara berurutan:
 
-1. [Panduan Setup Redis](Panduan-Setup-Redis-Docker-Container)
-2. [Panduan Setup Backend](Panduan-Setup-Backend-Hexaflate)
-3. [Panduan Build Aplikasi](Panduan-Build-Aplikasi-Hexaflate)
+1. [Daftar Isi](00-Daftar-Isi)
+2. [Panduan Setup Redis](01-Panduan-Setup-Redis-Docker-Container)
+3. [Panduan Koneksi SQL Server dari Docker](02-Panduan-Koneksi-SQL-Server-dari-Docker)
+4. [Panduan Setup Backend](06-Panduan-Setup-Backend-Hexaflate)
+5. [Panduan Build Aplikasi](11-Panduan-Build-Aplikasi-Hexaflate)
 
 ---
 
