@@ -1,6 +1,6 @@
 # Panduan Dashboard Keamanan & Anti-Scam
 
-Dashboard keamanan Hexaflate menyediakan berbagai fitur untuk melindungi website Anda dari aktivitas scam dan penipuan. Panduan ini akan membantu Anda memahami dan mengaktifkan fitur-fitur keamanan yang tersedia.
+Dashboard keamanan Hexaflate menyediakan berbagai fitur untuk melindungi aplikasi Anda dari aktivitas scam dan penipuan. Panduan ini akan membantu Anda memahami dan mengaktifkan fitur-fitur keamanan yang tersedia.
 
 ---
 
@@ -12,7 +12,7 @@ Dashboard keamanan Hexaflate menyediakan berbagai fitur untuk melindungi website
 
 Buka halaman security dashboard melalui menu **Pengaturan Aplikasi** → tab **Fitur & Limit**.
 
-Di halaman ini, Anda akan melihat berbagai opsi keamanan yang bisa diaktifkan atau dinonaktifkan sesuai kebutuhan website Anda.
+Di halaman ini, Anda akan melihat berbagai opsi keamanan yang bisa diaktifkan atau dinonaktifkan sesuai kebutuhan aplikasi Anda.
 
 ---
 
@@ -202,7 +202,7 @@ Setelah mengatur semua fitur keamanan sesuai kebutuhan, klik tombol **"Simpan Se
 
 ## Rekomendasi Konfigurasi
 
-### Untuk Website Baru atau Rawan Penipuan
+### Untuk Aplikasi Baru atau Rawan Penipuan
 
 **Keamanan Maksimal:**
 
@@ -228,7 +228,7 @@ Setelah mengatur semua fitur keamanan sesuai kebutuhan, klik tombol **"Simpan Se
 
 ---
 
-### Untuk Website Established dengan Member Terpercaya
+### Untuk Aplikasi Established dengan Member Terpercaya
 
 **Keamanan Seimbang:**
 
@@ -250,7 +250,7 @@ Setelah mengatur semua fitur keamanan sesuai kebutuhan, klik tombol **"Simpan Se
 - Limit yang wajar untuk transaksi normal
 
 **Cocok untuk:**
-- Website yang sudah berjalan beberapa bulan
+- Aplikasi yang sudah berjalan beberapa bulan
 - Komunitas member yang sudah saling kenal
 - Ingin growth tapi tetap aman
 
@@ -372,7 +372,7 @@ A: Ya, data biometric disimpan di device member sendiri, tidak dikirim ke server
 
 ## Kesimpulan
 
-Dashboard keamanan Hexaflate memberikan fleksibilitas untuk mengatur level keamanan sesuai kebutuhan website Anda. Mulai dengan konfigurasi yang sesuai dengan kondisi Anda saat ini, lalu sesuaikan berdasarkan pengalaman dan data yang terkumpul.
+Dashboard keamanan Hexaflate memberikan fleksibilitas untuk mengatur level keamanan sesuai kebutuhan aplikasi Anda. Mulai dengan konfigurasi yang sesuai dengan kondisi Anda saat ini, lalu sesuaikan berdasarkan pengalaman dan data yang terkumpul.
 
 **Langkah-langkah yang disarankan:**
 1. Aktifkan fitur verifikasi sebagai dasar
