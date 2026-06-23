@@ -50,6 +50,8 @@ Untuk setup baru, ikuti urutan berikut:
 24. [Menambahkan Menu Grid](24-Panduan-Menambahkan-Menu-Grid)
 25. [Menambahkan Widget Judul di Menu Hexaflate](25-Panduan-Menambahkan-Widget-Judul-di-Menu-Hexaflate)
 26. [Broadcast Push Notification](26-Panduan-Broadcast-Push-Notification)
+27. [WebView Menu dengan Encrypted Authorization](27-Panduan-WebView-Menu-dengan-Encrypted-Authorization)
+28. [Dashboard Keamanan & Anti-Scam](28-Panduan-Dashboard-Keamanan-Anti-Scam)
 
 ---
 
