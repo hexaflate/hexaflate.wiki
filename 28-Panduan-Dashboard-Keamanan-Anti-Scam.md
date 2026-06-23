@@ -8,7 +8,7 @@ Dashboard keamanan Hexaflate menyediakan berbagai fitur untuk melindungi website
 
 ### 1. Buka Halaman Security
 
-![Dashboard Overview](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step1-dashboard-overview.png)
+![Dashboard Overview](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step1-dashboard-overview.png)
 
 Buka halaman security dashboard melalui menu **Pengaturan Aplikasi** → tab **Fitur & Limit**.
 
@@ -20,14 +20,14 @@ Di halaman ini, Anda akan melihat berbagai opsi keamanan yang bisa diaktifkan at
 
 ### 2. Fitur Verifikasi KTP & Selfie
 
-![Verification Features](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step2-verification-features.png)
+![Verification Features](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step2-verification-features.png)
 
 **Fitur Verifikasi** memungkinkan member untuk memverifikasi identitas mereka dengan upload foto KTP dan selfie.
 
 
 ### 3. Aktifkan Fitur Verifikasi
 
-![Enable Verification](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step3-enable-verification.png)
+![Enable Verification](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step3-enable-verification.png)
 
 Klik toggle button untuk **mengaktifkan** fitur verifikasi.
 
@@ -46,7 +46,7 @@ Klik toggle button untuk **mengaktifkan** fitur verifikasi.
 
 ### 4. Fitur Liveness Detection
 
-![Enable Liveness](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step4-enable-liveness.png)
+![Enable Liveness](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step4-enable-liveness.png)
 
 **Liveness Detection** adalah fitur tambahan untuk memastikan selfie yang diupload adalah foto asli dari orang yang sedang melakukan verifikasi, bukan foto dari foto lain atau video rekaman.
 
@@ -68,7 +68,7 @@ Klik toggle button untuk **mengaktifkan** fitur verifikasi.
 
 ### 5. Fitur Biometric (Sidik Jari / Face ID)
 
-![Enable Biometric](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step5-enable-biometric.png)
+![Enable Biometric](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step5-enable-biometric.png)
 
 **Fitur Biometric** memungkinkan member menggunakan sidik jari atau face ID untuk login dan melakukan transaksi.
 
@@ -92,7 +92,7 @@ Klik toggle button untuk **mengaktifkan** fitur verifikasi.
 
 ### 6. Maksimal Total Transaksi & Per Transaksi
 
-![Transaction Limits](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step6-transaction-limits.png)
+![Transaction Limits](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step6-transaction-limits.png)
 
 Anda dapat mengatur **batasan transaksi** untuk member yang belum ditandai sebagai "aman" oleh sistem.
 
@@ -132,7 +132,7 @@ Anda dapat mengatur **batasan transaksi** untuk member yang belum ditandai sebag
 
 ### 7. Blokir Registrasi Agen untuk Unverified
 
-![Block Unverified Registration](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step7-block-unverified-reg.png)
+![Block Unverified Registration](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step7-block-unverified-reg.png)
 
 **Apa fungsinya:**
 - Memblokir member yang belum verifikasi untuk mendaftarkan downline (agen baru)
@@ -156,7 +156,7 @@ Anda dapat mengatur **batasan transaksi** untuk member yang belum ditandai sebag
 
 ### 8. Blokir Transfer Balance untuk Unverified
 
-![Block Unverified Transfer](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step8-block-unverified-transfer.png)
+![Block Unverified Transfer](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step8-block-unverified-transfer.png)
 
 **Apa fungsinya:**
 - Memblokir member yang belum verifikasi untuk transfer balance ke member lain
@@ -186,7 +186,7 @@ Anda dapat mengatur **batasan transaksi** untuk member yang belum ditandai sebag
 
 ### 9. Simpan Semua Perubahan
 
-![Save Configuration](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/sec-step9-save-configuration.png)
+![Save Configuration](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step9-save-configuration.png)
 
 Setelah mengatur semua fitur keamanan sesuai kebutuhan, klik tombol **"Simpan Semua Konfigurasi"** di bagian atas halaman.
 
@@ -289,6 +289,10 @@ Setelah mengatur semua fitur keamanan sesuai kebutuhan, klik tombol **"Simpan Se
 
 ## Menandai Member sebagai "Aman"
 
+### 10. Tandai Device sebagai Aman dari Member Management
+
+![Mark Device Safe](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@01d3d3c/assets/wiki/sec-step10-mark-device-safe.png)
+
 Sebagai admin, Anda dapat menandai member tertentu sebagai "aman" dari dashboard backend. Member yang ditandai aman akan:
 
 - **Tidak terkena limit transaksi** (bisa transaksi tanpa batas)
@@ -300,10 +304,16 @@ Sebagai admin, Anda dapat menandai member tertentu sebagai "aman" dari dashboard
 - Member yang sudah verifikasi dan aktif bertransaksi
 
 **Cara menandai:**
-- Buka halaman manajemen member di dashboard backend
-- Cari member yang ingin ditandai
-- Klik opsi "Tandai Aman" atau sejenisnya
-- Member tersebut akan bypass limit transaksi
+- Buka halaman **Manajemen Member** di dashboard admin
+- Cari dan klik member yang ingin ditandai aman
+- Di modal detail user, klik tombol **"Tandai Aman"** atau **"Mark Device Safe"**
+- Status safety check member akan berubah menjadi **0** (aman)
+- Member tersebut akan bypass limit transaksi mulai sekarang
+
+**Perhatian:**
+- Hanya tandai member yang benar-benar terpercaya
+- Review track record transaksi member sebelum menandai
+- Member yang sudah ditandai aman bisa melakukan transaksi tanpa batas
 
 ---
 
