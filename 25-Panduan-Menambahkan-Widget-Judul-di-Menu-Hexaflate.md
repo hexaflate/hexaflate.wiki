@@ -14,7 +14,7 @@ Menambahkan **judul/section title** pada halaman menu di **Canvas**, lalu **publ
 2. Pilih menu **Layout Aplikasi** dari sidebar
 3. Otomatis masuk ke tab **Canvas**
 
-![Layout Aplikasi](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/step1-layout-aplikasi.png)
+![Layout Aplikasi](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/step1-layout-aplikasi.png)
 
 **Penjelasan:**
 - Sidebar di sebelah kiri menampilkan menu navigasi
@@ -40,7 +40,7 @@ Menambahkan **judul/section title** pada halaman menu di **Canvas**, lalu **publ
 2. Klik pada **Widget Judul**
 3. Widget akan langsung muncul di bagian bawah layar pada preview mobile
 
-![Widget Added](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/step2-widget-added.png)
+![Widget Added](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/step2-widget-added.png)
 
 **Catatan:** 
 - Widget baru akan ditambahkan di posisi paling bawah
@@ -53,7 +53,7 @@ Menambahkan **judul/section title** pada halaman menu di **Canvas**, lalu **publ
 
 Setelah widget ditambahkan, panel **Properti** akan muncul di sebelah kanan. Klik pada bagian **Properti Judul** untuk mengembangkannya dan mengatur properti berikut:
 
-![Properties Panel](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/step3-properties-panel.png)
+![Properties Panel](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/step3-properties-panel.png)
 
 #### Properti yang dapat diatur:
 
@@ -78,7 +78,7 @@ Setelah widget ditambahkan, panel **Properti** akan muncul di sebelah kanan. Kli
    - Untuk mengubah warna, buka **Global Config** di tab atas
    - Warna otomatis menyesuaikan dengan mode terang/gelap
 
-![Edited Properties](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/step4-edited-properties.png)
+![Edited Properties](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/step4-edited-properties.png)
 
 **Hasil setelah edit:**
 - Teks berubah dari "Judul Baru" menjadi "Hot Product"
@@ -91,7 +91,7 @@ Setelah widget ditambahkan, panel **Properti** akan muncul di sebelah kanan. Kli
 
 Setelah mengatur properti, Anda dapat melihat hasilnya langsung di preview mobile di bagian tengah layar.
 
-![Mobile Preview](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/step5-mobile-preview.png)
+![Mobile Preview](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/step5-mobile-preview.png)
 
 **Yang terlihat di preview:**
 - Widget judul "Hot Product" muncul dengan styling yang telah diatur
@@ -126,7 +126,7 @@ Setelah selesai mengatur widget, publikasikan perubahan agar tampil di aplikasi 
 2. Sistem akan memproses perubahan
 3. Tunggu konfirmasi publish berhasil
 
-![Publish Clicked](https://raw.githubusercontent.com/hexaflate/hexaflate/master/assets/wiki/step6-publish-clicked.png)
+![Publish Clicked](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/step6-publish-clicked.png)
 
 4. Buka aplikasi client atau reload aplikasi
 5. Widget judul akan tampil di halaman menu sesuai pengaturan
