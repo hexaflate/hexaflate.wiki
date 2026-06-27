@@ -1,0 +1,691 @@
+# Panduan Penggunaan Markdown dan HTML
+
+Panduan ini menjelaskan format Markdown yang didukung di Hexaflate, termasuk beberapa elemen HTML sederhana, placeholder `{{}}`, fetch JSON HTTP, pemrosesan data, dan regex.
+
+Markdown ini digunakan untuk konten seperti halaman informasi, syarat deposit, slide, bantuan, privacy policy, atau konten custom lain yang dirender oleh aplikasi.
+
+---
+
+## Ringkasan Fitur
+
+Renderer Markdown Hexaflate mendukung:
+
+- Markdown dasar seperti heading, bold, italic, list, link, gambar, table, code block, dan blockquote
+- Beberapa elemen HTML sederhana seperti `div`, `span`, `p`, `img`, `table`, `details`, `summary`, `progress`, `meter`, dan `kbd`
+- Inline style sederhana untuk warna, background, padding, border, border radius, shadow, alignment, dan layout ringan
+- GitHub-style task list dan alert box
+- Footnote sederhana
+- Math expression sederhana yang dikonversi ke simbol Unicode
+- Placeholder data user menggunakan `{{nama}}`, `{{kode}}`, `{{saldo}}`, dan lain-lain
+- Template function menggunakan `{{function(...)}}`
+- HTTP fetch JSON/text langsung dari Markdown
+- Data processing sederhana seperti `if`, `concat`, `currency`, `number`, `contains`, dan perbandingan
+- Regex sederhana seperti `regexMatch`, `regexReplace`, dan `regexFirst`
+
+---
+
+## 1. Markdown Dasar
+
+### Heading
+
+```markdown
+# Judul H1
+## Judul H2
+### Judul H3
+#### Judul H4
+```
+
+### Format Teks
+
+```markdown
+**Teks tebal**
+*Teks miring*
+***Tebal dan miring***
+~~Dicoret~~
+`Inline code`
+```
+
+### List
+
+```markdown
+- Item pertama
+- Item kedua
+  - Sub item
+  - Sub item lain
+
+1. Langkah pertama
+2. Langkah kedua
+3. Langkah ketiga
+```
+
+### Task List
+
+```markdown
+- [x] Sudah selesai
+- [ ] Belum selesai
+- [x] ~~Selesai dan dicoret~~
+```
+
+### Link
+
+```markdown
+[Website Hexaflate](https://hexaflate.com)
+
+[Email Support](mailto:support@example.com)
+
+<https://hexaflate.com>
+```
+
+### Gambar
+
+```markdown
+![Banner Promo](https://example.com/banner.png)
+```
+
+---
+
+## 2. Table
+
+```markdown
+| Fitur | Status | Keterangan |
+| --- | --- | --- |
+| Markdown | Aktif | Bisa digunakan |
+| HTML | Aktif | Versi sederhana |
+| Template | Aktif | Menggunakan `{{}}` |
+```
+
+Table juga bisa digabung dengan placeholder:
+
+```markdown
+| Data | Nilai |
+| --- | --- |
+| Nama | {{nama}} |
+| Kode | {{kode}} |
+| Saldo | {{saldo}} |
+| Poin | {{poin}} |
+```
+
+---
+
+## 3. Code Block
+
+Gunakan tiga backtick untuk membuat code block.
+
+````markdown
+```dart
+final nama = '{{nama}}';
+final kode = '{{kode}}';
+```
+````
+
+Untuk teks biasa:
+
+````markdown
+```
+Ini teks biasa
+Tidak ada syntax highlight
+```
+````
+
+---
+
+## 4. Blockquote dan Alert GitHub
+
+### Blockquote Biasa
+
+```markdown
+> Ini adalah blockquote.
+>
+> Nama user: **{{nama}}**
+```
+
+### Alert GitHub
+
+```markdown
+> [!NOTE]
+> Informasi tambahan untuk user.
+
+> [!TIP]
+> Tips untuk melakukan sesuatu lebih mudah.
+
+> [!IMPORTANT]
+> Informasi penting yang harus diperhatikan.
+
+> [!WARNING]
+> Peringatan agar user berhati-hati.
+
+> [!CAUTION]
+> Risiko atau konsekuensi negatif.
+```
+
+---
+
+## 5. HTML Sederhana yang Didukung
+
+Markdown Hexaflate juga bisa menggunakan elemen HTML sederhana.
+
+### Format Teks HTML
+
+```html
+<b>Tebal</b>
+<i>Miring</i>
+<u>Underline</u>
+<s>Coret</s>
+<strong>Strong</strong>
+<em>Emphasis</em>
+<small>Teks kecil</small>
+<code>kode</code>
+<mark>Highlight</mark>
+<sup>Superscript</sup>
+<sub>Subscript</sub>
+```
+
+### Warna dan Background
+
+```html
+<span style="color: red;">Teks merah</span>
+<span style="color: #2196F3;">Teks biru</span>
+<span style="background-color: yellow; padding: 2px 8px;">Highlight kuning</span>
+```
+
+### Alignment
+
+```html
+<p align="left">Rata kiri</p>
+<p align="center">Rata tengah</p>
+<p align="right">Rata kanan</p>
+
+<div align="center">
+  <h3>Konten Tengah</h3>
+  <p>Halo {{nama}}</p>
+</div>
+```
+
+### Gambar HTML
+
+```html
+<img src="https://example.com/image.png" alt="Gambar" width="300" />
+
+<img src="https://example.com/avatar.png" alt="Avatar" style="border-radius: 50%; border: 3px solid #2196F3;" />
+```
+
+### Card Sederhana
+
+```html
+<div style="border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin: 8px 0;">
+  <h4>Informasi Member</h4>
+  <p><strong>Nama:</strong> {{nama}}</p>
+  <p><strong>Kode:</strong> {{kode}}</p>
+</div>
+```
+
+### Alert Box Custom
+
+```html
+<div style="background: #E3F2FD; border-left: 4px solid #2196F3; padding: 12px; margin: 8px 0;">
+  <strong>Info:</strong> Saldo Anda saat ini adalah {{saldo}}
+</div>
+```
+
+### Tombol Link
+
+```html
+<a href="https://hexaflate.com" style="background: #2196F3; color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; display: inline-block;">
+  Buka Website
+</a>
+```
+
+### Details / Summary
+
+```html
+<details>
+<summary><strong>Lihat Detail User</strong></summary>
+
+| Field | Value |
+| --- | --- |
+| Nama | {{nama}} |
+| Kode | {{kode}} |
+| Email | {{email}} |
+
+</details>
+```
+
+Jika ingin terbuka secara default:
+
+```html
+<details open>
+<summary>Detail Terbuka</summary>
+Konten langsung terlihat.
+</details>
+```
+
+### Progress dan Meter
+
+```html
+<progress value="70" max="100">70%</progress> 70% selesai
+
+<progress value="{{poin}}" max="10000">{{poin}}</progress> {{poin}} / 10000 poin
+
+<meter value="0.7">70%</meter> Balance health
+```
+
+### Keyboard Key
+
+```html
+Tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> untuk copy.
+```
+
+---
+
+## 6. Badge dan Emoji
+
+Badge bisa menggunakan gambar dari layanan seperti shields.io.
+
+```markdown
+![Status](https://img.shields.io/badge/status-active-success)
+![User](https://img.shields.io/badge/User-{{kode}}-blue)
+![Points](https://img.shields.io/badge/Points-{{poin}}-orange)
+```
+
+Emoji dan simbol Unicode bisa langsung ditulis:
+
+```markdown
+✅ ❌ ⚠️ ℹ️ 🚀 ⭐ 💡 🔥 💯 ✨ 🎉
+→ ← ↑ ↓ ≤ ≥ ∞ √ ∑ π α β γ
+Rp € $ ¥ ₩ ₱
+```
+
+---
+
+## 7. Placeholder Data User
+
+Gunakan format `{{nama_variable}}` untuk menampilkan data user.
+
+```markdown
+Halo **{{nama}}**
+Kode Anda: `{{kode}}`
+Email: {{email}}
+Saldo: **{{saldo}}**
+Poin: {{poin}}
+```
+
+Daftar placeholder yang tersedia:
+
+| Placeholder | Keterangan |
+| --- | --- |
+| `{{nama}}` / `{{name}}` | Nama user |
+| `{{email}}` | Email user |
+| `{{kode}}` / `{{code}}` / `{{user_id}}` | Kode atau ID user |
+| `{{saldo}}` / `{{balance}}` | Saldo terformat |
+| `{{saldo_raw}}` / `{{balance_raw}}` | Saldo angka mentah |
+| `{{komisi}}` / `{{commission}}` | Komisi terformat |
+| `{{komisi_raw}}` / `{{commission_raw}}` | Komisi angka mentah |
+| `{{poin}}` / `{{points}}` | Jumlah poin |
+| `{{alamat}}` | Alamat user |
+| `{{nama_pemilik}}` | Nama pemilik |
+| `{{tgl_daftar}}` | Tanggal daftar mentah |
+| `{{tanggal_daftar}}` | Tanggal daftar terformat |
+
+Placeholder bisa digunakan di teks, table, link, gambar, HTML, dan code block.
+
+```markdown
+[Email {{nama}}](mailto:{{email}})
+
+![User](https://img.shields.io/badge/User-{{kode}}-blue)
+
+<span style="color: green;">Saldo: {{saldo}}</span>
+```
+
+---
+
+## 8. Template Function Dasar
+
+Selain placeholder biasa, Markdown mendukung function di dalam `{{}}`.
+
+### Format Teks
+
+```markdown
+Nama besar: {{upper(nama)}}
+Nama kecil: {{lower(nama)}}
+Nama trim: {{trim(nama)}}
+Default jika kosong: {{default(email, "Belum ada email")}}
+Gabungan: {{concat(nama, " - ", kode)}}
+```
+
+### Angka dan Currency
+
+```markdown
+Saldo angka: {{number(saldo_raw)}}
+Saldo rupiah: {{currency(saldo_raw)}}
+Komisi rupiah: {{currency(komisi_raw)}}
+```
+
+### Kondisi
+
+```markdown
+{{if(gt(saldo_raw, 10000), "Saldo cukup", "Saldo kurang")}}
+
+{{if(eq(kode, "OX0001"), "Member utama", "Member biasa")}}
+```
+
+### Operator Perbandingan
+
+| Function | Fungsi |
+| --- | --- |
+| `eq(a, b)` / `equals(a, b)` | Sama dengan |
+| `ne(a, b)` / `notEquals(a, b)` | Tidak sama dengan |
+| `gt(a, b)` / `greaterThan(a, b)` | Lebih besar |
+| `gte(a, b)` / `greaterOrEqual(a, b)` | Lebih besar atau sama |
+| `lt(a, b)` / `lessThan(a, b)` | Lebih kecil |
+| `lte(a, b)` / `lessOrEqual(a, b)` | Lebih kecil atau sama |
+| `and(a, b)` | Semua kondisi benar |
+| `or(a, b)` | Salah satu kondisi benar |
+| `not(a)` | Membalik nilai kondisi |
+
+### Text Check
+
+```markdown
+Email Gmail: {{contains(email, "gmail.com")}}
+Kode diawali OX: {{startsWith(kode, "OX")}}
+Email diakhiri .com: {{endsWith(email, ".com")}}
+```
+
+---
+
+## 9. Fetch JSON dari HTTP API
+
+Markdown bisa mengambil JSON dari API menggunakan `fetchJson` atau `loadJson`.
+
+### `fetchJson`
+
+`fetchJson` mengambil JSON lalu langsung menampilkan nilai dari path tertentu.
+
+```markdown
+Nama dari API: {{fetchJson("https://jsonplaceholder.typicode.com/users/1", "name")}}
+```
+
+Format argumen:
+
+```markdown
+{{fetchJson("URL", "path", {headers}, "METHOD", body)}}
+```
+
+Contoh dengan header:
+
+```markdown
+{{fetchJson(
+  "https://api.example.com/member/$kode",
+  "data.name",
+  {"Authorization":"Bearer $session_key", "X-User":"$kode"}
+)}}
+```
+
+Catatan penting:
+
+- Argumen pertama adalah URL
+- Argumen kedua adalah path data yang ingin ditampilkan
+- Argumen ketiga adalah header
+- Argumen keempat adalah HTTP method, default `GET`
+- Argumen kelima adalah body untuk `POST`, `PUT`, `PATCH`, atau `DELETE`
+
+### Placeholder `$` di URL dan Header
+
+Di dalam URL dan header API, gunakan format `$nama_variable`, bukan `{{nama_variable}}`.
+
+```markdown
+{{fetchJson("https://api.example.com/profile?kode=$kode&email=$email", "data.name")}}
+```
+
+Contoh nilai real:
+
+| Template | Nilai setelah diproses |
+| --- | --- |
+| `$nama` | John |
+| `$saldo` | Rp 10,000 |
+| `$saldo_raw` | 10000 |
+| `$kode` | OX0001 |
+| `$email` | John@example.com |
+
+Untuk parameter query angka, lebih aman gunakan nilai raw:
+
+```markdown
+{{fetchJson("https://api.example.com/check?kode=$kode&saldo=$saldo_raw", "status")}}
+```
+
+### `loadJson`
+
+`loadJson` mengambil JSON lalu menyimpannya ke `$json`. Function ini tidak menampilkan teks langsung, tetapi data bisa dipakai di baris berikutnya.
+
+```markdown
+{{loadJson("https://jsonplaceholder.typicode.com/users/1")}}
+
+Username: **{{$json.username}}**
+Email: **{{$json.email}}**
+Kota: **{{$json.address.city}}**
+```
+
+### Path Nested JSON
+
+Gunakan titik untuk membaca object nested.
+
+```markdown
+{{$json.address.city}}
+{{$json.company.name}}
+```
+
+Untuk array, gunakan index angka.
+
+```markdown
+{{$json.items.0.name}}
+{{$json.items.1.price}}
+```
+
+---
+
+## 10. Fetch Text
+
+Gunakan `fetchText` jika API mengembalikan teks biasa, HTML fragment, atau response bukan JSON.
+
+```markdown
+{{fetchText("https://api.example.com/notice?kode=$kode")}}
+```
+
+Dengan header:
+
+```markdown
+{{fetchText(
+  "https://api.example.com/notice?kode=$kode",
+  {"Authorization":"Bearer $session_key"}
+)}}
+```
+
+Format argumen:
+
+```markdown
+{{fetchText("URL", {headers}, "METHOD", body)}}
+```
+
+---
+
+## 11. POST, PUT, PATCH, DELETE
+
+Contoh `POST` JSON:
+
+```markdown
+{{fetchJson(
+  "https://api.example.com/check",
+  "message",
+  {"Content-Type":"application/json", "Authorization":"Bearer $session_key"},
+  "POST",
+  {"kode":"$kode", "saldo":"$saldo_raw"}
+)}}
+```
+
+Jika body perlu memakai nilai user, gunakan `$kode`, `$saldo_raw`, `$email`, atau variable lain sesuai kebutuhan.
+
+---
+
+## 12. Data Processing dari JSON
+
+Setelah `loadJson`, data `$json` bisa diproses menggunakan function.
+
+```markdown
+{{loadJson("https://jsonplaceholder.typicode.com/users/1")}}
+
+Username: **{{$json.username}}**
+Display name: **{{if(eq($json.username, "Bret"), "John Doe", $json.name)}}**
+Account type: **{{if(and(eq($json.username, "Bret"), contains($json.website, ".org")), "Verified Demo", "Regular")}}**
+Location: **{{concat($json.address.city, ", ", $json.address.street)}}**
+```
+
+Contoh membaca path langsung dari object:
+
+```markdown
+Website: {{get($json, "website")}}
+Company: {{path($json, "company.name")}}
+```
+
+---
+
+## 13. Regex
+
+Regex berguna untuk validasi atau membersihkan data dari API.
+
+### `regexMatch`
+
+Menghasilkan `true` atau `false`.
+
+```markdown
+Email valid: {{regexMatch($json.email, "^[^@]+@[^@]+\\.[^@]+$")}}
+```
+
+### `regexReplace`
+
+Mengganti bagian teks berdasarkan pola regex.
+
+```markdown
+Nomor bersih: {{regexReplace($json.phone, "[^0-9]", "")}}
+```
+
+### `regexFirst`
+
+Mengambil match pertama.
+
+```markdown
+Segment pertama nomor: {{regexFirst($json.phone, "[0-9]+")}}
+```
+
+Contoh lengkap:
+
+```markdown
+{{loadJson("https://jsonplaceholder.typicode.com/users/1")}}
+
+Email: **{{$json.email}}**
+Email valid: **{{regexMatch($json.email, "^[^@]+@[^@]+\\.[^@]+$")}}**
+Phone asli: **{{$json.phone}}**
+Phone bersih: **{{regexReplace($json.phone, "[^0-9]", "")}}**
+Phone segment pertama: **{{regexFirst($json.phone, "[0-9]+")}}**
+```
+
+---
+
+## 14. Footnote
+
+```markdown
+Ini kalimat dengan footnote.[^1]
+
+[^1]: Ini isi footnote.
+```
+
+---
+
+## 15. Math Expression Sederhana
+
+Beberapa ekspresi LaTeX umum akan dikonversi menjadi simbol Unicode sederhana.
+
+```markdown
+Inline math: \(E = mc^2\)
+
+Block math:
+\[
+\sum_{i=1}^{n} i = \frac{n(n+1)}{2}
+\]
+```
+
+Catatan: ini bukan renderer LaTeX penuh. Gunakan untuk ekspresi sederhana saja.
+
+---
+
+## 16. Contoh Lengkap Konten Promo Member
+
+```markdown
+# Halo {{nama}}
+
+> [!NOTE]
+> Kode member Anda adalah **{{kode}}**.
+
+<div style="background: #E3F2FD; border-radius: 8px; padding: 16px; margin: 8px 0;">
+  <h3 style="margin-top: 0;">Ringkasan Akun</h3>
+  <p><strong>Email:</strong> {{email}}</p>
+  <p><strong>Saldo:</strong> {{saldo}}</p>
+  <p><strong>Poin:</strong> {{poin}}</p>
+</div>
+
+| Data | Nilai |
+| --- | --- |
+| Nama | {{nama}} |
+| Kode | {{kode}} |
+| Saldo | {{saldo}} |
+
+<a href="https://hexaflate.com" style="background: #2196F3; color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; display: inline-block;">
+  Buka Hexaflate
+</a>
+```
+
+---
+
+## 17. Contoh Lengkap dengan API
+
+```markdown
+# Cek Data API
+
+{{loadJson("https://api.example.com/member?kode=$kode&saldo=$saldo_raw", "", {"Authorization":"Bearer $session_key"})}}
+
+Nama API: **{{$json.data.name}}**
+Status: **{{$json.data.status}}**
+Saldo API: **{{currency($json.data.balance)}}**
+
+{{if(eq($json.data.status, "active"), "✅ Akun aktif", "⚠️ Akun tidak aktif")}}
+```
+
+Jika hanya ingin mengambil satu nilai:
+
+```markdown
+Status member: **{{fetchJson("https://api.example.com/member?kode=$kode", "data.status", {"Authorization":"Bearer $session_key"})}}**
+```
+
+---
+
+## 18. Tips Penggunaan
+
+- Gunakan Markdown biasa untuk konten panjang agar mudah dibaca.
+- Gunakan HTML hanya untuk kebutuhan styling sederhana seperti card, warna, alignment, tombol, dan table khusus.
+- Untuk data user di teks biasa, gunakan `{{nama}}`, `{{kode}}`, `{{saldo}}`.
+- Untuk data user di URL atau header API, gunakan `$nama`, `$kode`, `$saldo_raw`, `$email`.
+- Untuk query parameter angka, gunakan versi raw seperti `$saldo_raw` atau `$komisi_raw`.
+- Gunakan `loadJson` jika data API akan dipakai berkali-kali di halaman yang sama.
+- Gunakan `fetchJson` jika hanya butuh satu nilai dari API.
+- Hindari HTML atau CSS yang terlalu kompleks karena renderer dibuat untuk konten mobile sederhana.
+- Pastikan URL API cepat merespons karena request memiliki timeout.
+
+---
+
+## 19. Batasan
+
+- Ini bukan browser penuh seperti WebView HTML.
+- Tidak semua tag HTML dan CSS didukung.
+- JavaScript tidak dijalankan di Markdown renderer.
+- Template `{{}}` diproses sebelum Markdown dirender.
+- Di dalam URL/header API gunakan `$variable`, bukan `{{variable}}`.
+- Fetch API yang gagal akan menampilkan error template di halaman.
+- Math expression hanya konversi sederhana, bukan LaTeX lengkap.
