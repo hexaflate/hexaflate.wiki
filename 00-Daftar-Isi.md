@@ -53,6 +53,7 @@ Untuk setup baru, ikuti urutan berikut:
 27. [WebView Menu dengan Encrypted Authorization](27-Panduan-WebView-Menu-dengan-Encrypted-Authorization)
 28. [Dashboard Keamanan & Anti-Scam](28-Panduan-Dashboard-Keamanan-Anti-Scam)
 29. [WebView JavaScript Bridge untuk Navigasi](29-Panduan-WebView-JavaScript-Bridge-untuk-Navigasi)
+30. [Penggunaan Markdown dan HTML](30-Panduan-Penggunaan-Markdown-dan-HTML)
 
 ---
 
