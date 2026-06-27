@@ -57,6 +57,12 @@ Untuk setup baru, ikuti urutan berikut:
 
 ---
 
+## Developer dan Extension
+
+31. [Public API untuk Extension](31-Panduan-Public-API-untuk-Extension)
+
+---
+
 ## Bantuan
 
 - Telegram/WhatsApp: +6285128074595
