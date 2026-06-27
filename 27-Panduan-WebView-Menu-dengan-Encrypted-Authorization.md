@@ -2,6 +2,13 @@
 
 Fitur ini berguna untuk add-ons seperti **deposit via VA/QRIS** atau layanan external lainnya yang perlu otomatis mendapatkan info `idmember` dan data user tanpa perlu login manual.
 
+Ada dua cara mengirim data user ke website WebView:
+
+1. **Encrypted Authorization** — data user dikirim dalam payload terenkripsi melalui placeholder `{{encrypted_authorization}}`.
+2. **Placeholder langsung** — nilai user dikirim apa adanya, misalnya `{{kode}}`, `{{nama}}`, atau `{{session_key}}`.
+
+Keduanya bisa dipakai di **custom header** maupun **parameter query URL**.
+
 ---
 
 ## Mengapa Perlu Enkripsi?
@@ -24,6 +31,8 @@ Payload yang ter-decrypt berisi:
   "date": "2026-06-23 09:41:16"
 }
 ```
+
+Gunakan placeholder langsung hanya jika website memang membutuhkan nilai mentah dan risikonya sudah dipahami.
 
 ---
 
@@ -93,6 +102,16 @@ Klik **Argumen (/webview)** untuk membuka konfigurasi WebView.
 
 Isi field **URL** dengan alamat website, contoh: `https://example.com/webview`
 
+Jika ingin mengirim nilai langsung lewat query parameter, placeholder bisa ditulis langsung di URL:
+```http
+https://example.com/webview?idmember={{kode}}&token={{session_key}}
+```
+
+Jika ingin mengirim encrypted authorization lewat query parameter:
+```http
+https://example.com/webview?authorization={{encrypted_authorization}}
+```
+
 ---
 
 ### 9. Aktifkan Encrypted Authorization
@@ -143,12 +162,71 @@ Klik tombol **Simpan** di menu editor utama untuk menyimpan semua perubahan.
 
 Klik tombol **Publish** di pojok kanan atas untuk menerapkan perubahan ke aplikasi client.
 
-**Selesai!** Sistem akan otomatis menambahkan header:
+**Selesai!** Sistem akan mengganti placeholder `{{encrypted_authorization}}` menjadi nilai authorization terenkripsi saat WebView dibuka.
+
+Contoh custom header untuk encrypted authorization:
 ```json
 {
   "Authorization": "{{encrypted_authorization}}"
 }
 ```
+
+---
+
+## Menggunakan Placeholder Langsung Tanpa Enkripsi
+
+Placeholder langsung adalah nilai yang dikirim apa adanya, tanpa proses encrypt/decrypt. Placeholder ini bisa digunakan di **custom header** maupun **URL query parameter**.
+
+### Contoh di custom header
+
+```json
+{
+  "X-Member-ID": "{{kode}}",
+  "X-Member-Name": "{{nama}}",
+  "X-Session-Key": "{{session_key}}"
+}
+```
+
+Website akan menerima header seperti:
+```http
+X-Member-ID: OX0001
+X-Member-Name: Budi
+X-Session-Key: abc123
+```
+
+### Contoh di query parameter
+
+```http
+https://example.com/webview?idmember={{kode}}&name={{nama}}&token={{session_key}}
+```
+
+Website akan menerima URL seperti:
+```http
+https://example.com/webview?idmember=OX0001&name=Budi&token=abc123
+```
+
+### Placeholder yang tersedia
+
+| Placeholder | Keterangan |
+| --- | --- |
+| `{{user_id}}` | ID/kode user, sama dengan `{{kode}}` |
+| `{{kode}}` | Kode user/member |
+| `{{nama}}` | Nama user |
+| `{{email}}` | Email user |
+| `{{saldo}}` | Saldo user |
+| `{{komisi}}` | Komisi user |
+| `{{poin}}` | Poin user |
+| `{{alamat}}` | Alamat user |
+| `{{nama_pemilik}}` | Nama pemilik |
+| `{{session_key}}` | Session key dari aplikasi |
+| `{{auth_seed}}` | Auth seed dari aplikasi |
+| `{{app_check_token}}` | Firebase App Check token |
+| `{{x_token}}` | X-Token aplikasi |
+| `{{app_version}}` | Versi aplikasi |
+| `{{package_name}}` | Package name aplikasi |
+| `{{app_name}}` | Nama aplikasi |
+| `{{build_number}}` | Build number aplikasi |
+| `{{encrypted_authorization}}` | Authorization terenkripsi dari backend |
 
 ---
 
@@ -276,5 +354,7 @@ print(user_data['idmember'])  # "OX0001"
 ## Catatan Penting
 
 1. **Ganti `tempel_key_di_sini`** dengan private key blob yang di-copy dari admin panel (tombol **Copy privateKey**)
-2. **Gunakan HTTPS** untuk website agar header terenkripsi saat transit
-3. Header hanya dikirim di request pertama, gunakan session/cookie untuk request berikutnya
+2. **Gunakan HTTPS** untuk website agar header, query parameter, dan payload terenkripsi saat transit
+3. Header hanya dikirim di request WebView yang di-load oleh aplikasi, gunakan session/cookie untuk request berikutnya jika website membutuhkan state login
+4. Placeholder langsung tidak terenkripsi. Untuk data sensitif, lebih aman gunakan `{{encrypted_authorization}}`
+5. Jika memakai placeholder di query parameter, pastikan website siap menerima nilai dari URL query dan melakukan URL decode jika diperlukan
