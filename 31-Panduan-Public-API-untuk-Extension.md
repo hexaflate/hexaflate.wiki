@@ -86,14 +86,6 @@ Contoh mengirim credential lewat Custom Headers:
 }
 ```
 
-Contoh yang lebih aman untuk third-party extension adalah encrypted authorization:
-
-```json
-{
-  "Authorization": "{{encrypted_authorization}}"
-}
-```
-
 Jika extension perlu memanggil API Hexaflate dari server extension, extension bisa menerima nilai tersebut dari WebView, lalu backend extension meneruskannya sebagai header API. Jangan expose token dan session ke halaman publik di luar konteks WebView aplikasi.
 
 ---
