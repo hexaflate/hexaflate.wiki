@@ -20,23 +20,31 @@ JavaScript Bridge memungkinkan halaman web di dalam aplikasi berkomunikasi denga
 
 ## Daftar Action yang Tersedia
 
-| Action | Fungsi |
-|--------|--------|
-| `menuId` | Navigasi ke menu berdasarkan ID |
-| `navigate` | Navigasi ke Flutter route |
-| `webview` | Buka WebView baru |
-| `submenu` | Tampilkan submenu |
-| `print` | Tampilkan print preview dengan data custom |
-| `external` | Buka URL di browser eksternal |
-| `reload` | Refresh WebView |
-| `back` | Kembali/tutup WebView |
+| Action | Fungsi | URL Scheme |
+|--------|--------|------------|
+| `menuId` | Navigasi ke menu berdasarkan ID | ✅ Didukung |
+| `navigate` | Navigasi ke Flutter route | ✅ Didukung |
+| `webview` | Buka WebView baru | ✅ Didukung |
+| `submenu` | Tampilkan submenu | ❌ Via JS Bridge saja |
+| `print` | Tampilkan print preview dengan data custom | ❌ Via JS Bridge saja |
+| `external` | Buka URL di browser eksternal | ✅ Didukung |
+| `reload` | Refresh WebView | ✅ Didukung |
+| `back` | Kembali/tutup WebView | ✅ Didukung |
 
-### Bonus: URL Parameter Method
-Selain JavaScript Bridge, ada cara lebih mudah untuk membuka link eksternal:
+### Bonus: URL Scheme Method
+Selain JavaScript Bridge, ada dua cara alternatif menggunakan URL:
+
+**1. Eksternal Browser:** `?newbrowser=ok`
 - Tambahkan `?newbrowser=ok` di URL untuk otomatis buka di browser eksternal
 - **Tidak perlu JavaScript!** Contoh: `<a href="https://google.com?newbrowser=ok">Google</a>`
 - Detail lengkap di bagian [Buka URL di Browser Eksternal](#6-buka-url-di-browser-eksternal-external)
 
+**2. Navigasi Aplikasi:** `hexaflate://`
+- Gunakan custom scheme `hexaflate://` untuk navigasi internal tanpa JavaScript Bridge
+- Format: `hexaflate://<action>[/<route>]?<query_params>`
+- **Tidak perlu JavaScript!** Cukup link atau redirect biasa
+- Contoh: `<a href="hexaflate://navigate/history">Riwayat</a>`
+- Detail lengkap di bagian [Alternatif: URL Scheme Bridge](#alternatif-url-scheme-bridge)
 
 ---
 
@@ -60,7 +68,6 @@ window.flutter_inappwebview.callHandler('AppBridge', JSON.stringify({
 **Prioritas Tertinggi** - Sama seperti banner dan menu icon!
 
 ### Cara Mendapatkan Menu ID
-
 1. Buka **Admin Panel** → **Layout Aplikasi** → **Canvas**
 2. Pilih screen yang memiliki menu
 3. Klik widget **Grup Menu**
@@ -68,6 +75,8 @@ window.flutter_inappwebview.callHandler('AppBridge', JSON.stringify({
 5. Copy **ID** dari menu yang ingin dituju
 
 ### Contoh HTML + JavaScript
+
+**Via JavaScript Bridge:**
 
 ```html
 <!DOCTYPE html>
@@ -96,6 +105,11 @@ window.flutter_inappwebview.callHandler('AppBridge', JSON.stringify({
 </html>
 ```
 
+**Via URL Scheme (tanpa JavaScript):**
+```html
+<a href="hexaflate://menuId?menuId=pulsa-menu-001">Beli Pulsa</a>
+<a href="hexaflate://menuId?menuId=data-menu-002">Paket Data</a>
+```
 
 ---
 
@@ -104,6 +118,8 @@ window.flutter_inappwebview.callHandler('AppBridge', JSON.stringify({
 Buka screen tertentu di aplikasi (seperti `/product`, `/history`, `/profile`).
 
 ### Contoh HTML + JavaScript
+
+**Via JavaScript Bridge:**
 
 ```html
 <!DOCTYPE html>
@@ -146,6 +162,20 @@ Buka screen tertentu di aplikasi (seperti `/product`, `/history`, `/profile`).
 </body>
 </html>
 ```
+
+**Via URL Scheme (tanpa JavaScript):**
+```html
+<!-- Navigasi sederhana tanpa args -->
+<a href="hexaflate://navigate/history">Riwayat Transaksi</a>
+<a href="hexaflate://navigate/profile">Profil Saya</a>
+
+<!-- Navigasi dengan args via query parameters -->
+<a href="hexaflate://navigate/product?screenTitle=Pulsa%20Indosat&hintText=Masukkan%20nomor&operators=INDOSAT">
+  Beli Pulsa Indosat
+</a>
+```
+
+> **Catatan:** Query parameters diterjemahkan sebagai key-value string di `args`. Parameter yang membutuhkan array (seperti `operators`) hanya bisa menerima satu nilai via URL. Gunakan JavaScript Bridge jika perlu multiple values.
 
 ### Route yang Tersedia
 
@@ -197,6 +227,8 @@ Buka halaman web lain di dalam aplikasi (nested webview).
 
 ### Contoh HTML + JavaScript
 
+**Via JavaScript Bridge:**
+
 ```html
 <!DOCTYPE html>
 <html>
@@ -223,6 +255,18 @@ Buka halaman web lain di dalam aplikasi (nested webview).
 </body>
 </html>
 ```
+
+**Via URL Scheme (tanpa JavaScript):**
+```html
+<a href="hexaflate://webview?url=https://example.com/promo&title=Promo%20Spesial">
+  Lihat Promo
+</a>
+<a href="hexaflate://webview?url=https://example.com/help&title=Bantuan">
+  Bantuan
+</a>
+```
+
+> **Catatan:** Parameter `headers` tidak bisa dikirim via URL scheme karena formatnya JSON. Gunakan JavaScript Bridge jika perlu custom headers.
 
 
 ---
@@ -405,6 +449,12 @@ Buka URL di browser default sistem (Chrome, Safari, dll).
 </html>
 ```
 
+**Via URL Scheme:**
+```html
+<a href="hexaflate://external?url=https://www.google.com">Buka Google</a>
+<a href="hexaflate://external?url=https://www.youtube.com">Buka YouTube</a>
+```
+
 ### Cara 2: Menggunakan URL Parameter `?newbrowser=ok`
 
 Cara ini lebih sederhana karena tidak perlu JavaScript! Cukup tambahkan `?newbrowser=ok` di URL.
@@ -468,6 +518,12 @@ Fungsi utilitas untuk refresh halaman atau kembali.
     </script>
 </body>
 </html>
+```
+
+**Via URL Scheme (tanpa JavaScript):**
+```html
+<a href="hexaflate://reload">Refresh Halaman</a>
+<a href="hexaflate://back">Kembali</a>
 ```
 
 
@@ -542,6 +598,30 @@ Halaman lengkap dengan berbagai jenis navigasi.
 </html>
 ```
 
+### Alternatif: Halaman Sama dengan URL Scheme
+
+Navigasi yang sama bisa dilakukan tanpa JavaScript sama sekali menggunakan tag `<a>`:
+
+```html
+<h2>Menu Utama (URL Scheme)</h2>
+<a href="hexaflate://menuId?menuId=pulsa-menu-001">Beli Pulsa</a><br>
+<a href="hexaflate://menuId?menuId=data-menu-002">Paket Data</a><br>
+<a href="hexaflate://menuId?menuId=listrik-menu-003">Token Listrik</a><br>
+
+<h2>Navigasi Cepat (URL Scheme)</h2>
+<a href="hexaflate://navigate/history">Riwayat Transaksi</a><br>
+<a href="hexaflate://navigate/profile">Profil Saya</a><br>
+<a href="hexaflate://navigate/product?screenTitle=Pulsa">Beli Produk</a><br>
+
+<h2>Informasi (URL Scheme)</h2>
+<a href="hexaflate://webview?url=https://example.com/promo&title=Promo">Lihat Promo</a><br>
+<a href="hexaflate://webview?url=https://example.com/help&title=Bantuan">Bantuan</a><br>
+
+<h2>Link Eksternal (URL Scheme)</h2>
+<a href="hexaflate://external?url=https://wa.me/6281234567890">Hubungi CS via WhatsApp</a><br>
+<a href="hexaflate://back">Kembali</a>
+```
+
 
 ---
 
@@ -554,6 +634,7 @@ Halaman lengkap dengan berbagai jenis navigasi.
     menuId: 'string'       // Required: ID menu dari admin panel
 }
 ```
+**URL Scheme:** `hexaflate://menuId?menuId=<id>`
 
 ### `navigate` Action
 ```javascript
@@ -563,6 +644,7 @@ Halaman lengkap dengan berbagai jenis navigasi.
     args: {}               // Optional: Arguments untuk route
 }
 ```
+**URL Scheme:** `hexaflate://navigate/<route>?<key>=<value>&...`
 
 ### `webview` Action
 ```javascript
@@ -572,6 +654,7 @@ Halaman lengkap dengan berbagai jenis navigasi.
     title: 'string'        // Optional: Judul WebView
 }
 ```
+**URL Scheme:** `hexaflate://webview?url=<url>&title=<title>`
 
 ### `submenu` Action
 ```javascript
@@ -616,6 +699,7 @@ Halaman lengkap dengan berbagai jenis navigasi.
     url: 'string'          // Required: URL yang dibuka di browser
 }
 ```
+**URL Scheme:** `hexaflate://external?url=<url>`
 
 ### `reload` Action
 ```javascript
@@ -623,6 +707,7 @@ Halaman lengkap dengan berbagai jenis navigasi.
     action: 'reload'       // Tidak perlu parameter tambahan
 }
 ```
+**URL Scheme:** `hexaflate://reload`
 
 ### `back` Action
 ```javascript
@@ -630,6 +715,7 @@ Halaman lengkap dengan berbagai jenis navigasi.
     action: 'back'         // Tidak perlu parameter tambahan
 }
 ```
+**URL Scheme:** `hexaflate://back`
 
 
 ---
@@ -645,16 +731,38 @@ Halaman lengkap dengan berbagai jenis navigasi.
    navigateToRoute('/product', { operators: ['TELKOMSEL'] });
    ```
 
-2. **URL Parameter untuk Link Statis**
+2. **Gunakan URL Scheme untuk Navigasi Sederhana**
+   Untuk navigasi tanpa argumen kompleks, URL scheme lebih praktis:
    ```html
-   <!-- Rekomendasi -->
+   <!-- Rekomendasi untuk navigasi sederhana -->
+   <a href="hexaflate://navigate/history">Riwayat</a>
+   <a href="hexaflate://menuId?menuId=pulsa-menu-001">Pulsa</a>
+   <a href="hexaflate://back">Kembali</a>
+   
+   <!-- Gunakan JavaScript Bridge untuk data kompleks -->
+   <button onclick="navigateToProductWithOperator()">Pulsa Indosat</button>
+   ```
+
+3. **URL Parameter `?newbrowser=ok` untuk Link Eksternal**
+   ```html
+   <!-- Rekomendasi untuk link eksternal statis -->
    <a href="https://wa.me/6281234567890?newbrowser=ok">Chat WhatsApp</a>
    
    <!-- Overkill -->
    <button onclick="openExternal('https://wa.me/6281234567890')">Chat</button>
    ```
 
-3. **Tambahkan Error Handling**
+4. **Encode Nilai Query Parameter**
+   Jika nilai parameter mengandung spasi atau karakter khusus, gunakan URL encoding:
+   ```html
+   <!-- Benar -->
+   <a href="hexaflate://navigate/product?screenTitle=Pulsa%20Indosat">Pulsa</a>
+   
+   <!-- Salah (spasi tidak di-encode) -->
+   <a href="hexaflate://navigate/product?screenTitle=Pulsa Indosat">Pulsa</a>
+   ```
+
+5. **Tambahkan Error Handling**
    ```javascript
    function safeNavigate(action, params) {
        try {
@@ -673,6 +781,19 @@ Halaman lengkap dengan berbagai jenis navigasi.
 ---
 
 ## Troubleshooting
+
+### URL Scheme Tidak Bekerja
+
+**Masalah:** Saat klik link `hexaflate://...`, tidak terjadi apa-apa (halaman tidak merespon).
+
+**Solusi:**
+- Pastikan aplikasi menggunakan versi terbaru yang mendukung URL scheme bridge
+- Coba gunakan JavaScript Bridge sebagai alternatif
+- Periksa console browser untuk error:
+  ```javascript
+  console.log('Navigating via URL scheme...');
+  window.location.href = 'hexaflate://navigate/history';
+  ```
 
 ### JavaScript Bridge Tidak Bekerja
 
@@ -704,14 +825,19 @@ console.log('Navigating to menu:', menuId);
 
 ## Kesimpulan
 
-JavaScript Bridge di Hexaflate WebView memberikan kontrol penuh untuk navigasi antar menu dan screen.
+Hexaflate WebView menyediakan dua metode untuk navigasi dari halaman web:
+
+| Metode | Kelebihan | Cocok Untuk |
+|--------|-----------|-------------|
+| **JavaScript Bridge** | Mendukung data kompleks (array, nested object), error handling | Navigasi dengan argumen dinamis, submenu, print |
+| **URL Scheme** (`hexaflate://`) | Sederhana, tanpa JavaScript, bisa pakai tag `<a>` biasa | Navigasi sederhana, link statis, tombol back/reload |
 
 ### Action yang Tersedia
 - `menuId` - Reference menu lain
 - `navigate` - Navigate ke route
 - `webview` - Buka WebView baru
-- `submenu` - Tampilkan submenu
-- `print` - Print preview custom data
+- `submenu` - Tampilkan submenu (via JS Bridge saja)
+- `print` - Print preview custom data (via JS Bridge saja)
 - `external` - Buka browser eksternal
 - `reload` - Refresh halaman
 - `back` - Kembali/tutup

@@ -235,6 +235,60 @@ Markdown Hexaflate juga bisa menggunakan elemen HTML sederhana.
 </a>
 ```
 
+### Navigasi Aplikasi dengan `hexaflate://`
+
+Link di Markdown juga bisa memicu navigasi internal aplikasi menggunakan custom URL scheme `hexaflate://`. Saat user menekan link tersebut, aplikasi akan langsung menavigasi ke screen yang dituju tanpa membuka browser.
+
+**Format:**
+```
+hexaflate://<action>[/<route>]?<param1>=<value1>&<param2>=<value2>
+```
+
+**Contoh Markdown:**
+```markdown
+[Lihat Riwayat Transaksi](hexaflate://navigate/history)
+
+[Profil Saya](hexaflate://navigate/profile)
+
+[Beli Pulsa](hexaflate://navigate/product?screenTitle=Beli%20Pulsa&hintText=Masukkan%20nomor)
+
+[Bantuan Online](hexaflate://webview?url=https://example.com/help&title=Bantuan)
+
+[Menu Pulsa](hexaflate://menuId?menuId=pulsa-menu-001)
+
+[Buka Google](hexaflate://external?url=https://google.com)
+
+[Kembali](hexaflate://back)
+```
+
+**Contoh HTML (dengan styling tombol):**
+```html
+<a href="hexaflate://navigate/history" style="background: #4CAF50; color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; display: inline-block;">
+  Riwayat Transaksi
+</a>
+
+<a href="hexaflate://navigate/product?screenTitle=Pulsa&operators=TELKOMSEL" style="background: #2196F3; color: white; padding: 10px 20px; border-radius: 4px; text-decoration: none; display: inline-block;">
+  Beli Pulsa Telkomsel
+</a>
+```
+
+**Action yang didukung:**
+
+| Action | URL Scheme | Fungsi |
+|--------|------------|--------|
+| `navigate` | `hexaflate://navigate/<route>?<params>` | Buka screen tertentu dengan args |
+| `webview` | `hexaflate://webview?url=...&title=...` | Buka WebView baru |
+| `back` | `hexaflate://back` | Kembali ke screen sebelumnya |
+| `external` | `hexaflate://external?url=...` | Buka URL di browser eksternal |
+| `menuId` | `hexaflate://menuId?menuId=...` | Navigasi ke menu berdasarkan ID |
+
+> **Catatan:** Action `submenu` dan `print` tidak didukung via `hexaflate://` karena membutuhkan data kompleks. Gunakan JavaScript Bridge di WebView untuk action tersebut.
+
+**Tips:**
+- URL-encode nilai parameter yang mengandung spasi atau karakter khusus (contoh: `Beli%20Pulsa`)
+- Gunakan `hexaflate://` untuk navigasi internal, dan URL biasa untuk link eksternal
+- Parameter query otomatis menjadi `routeArgs` yang diterima oleh screen tujuan
+
 ### Details / Summary
 
 ```html
