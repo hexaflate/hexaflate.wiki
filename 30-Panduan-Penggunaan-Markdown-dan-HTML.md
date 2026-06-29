@@ -12,6 +12,7 @@ Renderer Markdown Hexaflate mendukung:
 
 - Markdown dasar seperti heading, bold, italic, list, link, gambar, table, code block, dan blockquote
 - Beberapa elemen HTML sederhana seperti `div`, `span`, `p`, `img`, `table`, `details`, `summary`, `progress`, `meter`, dan `kbd`
+- Komponen native via `data-component`, seperti `grid`, `menu-item`, `card`, `button`, `badge`, `alert`, `image-card`, dan `carousel`
 - Inline style sederhana untuk warna, background, padding, border, border radius, shadow, alignment, dan layout ringan
 - GitHub-style task list dan alert box
 - Footnote sederhana
@@ -331,7 +332,185 @@ Tekan <kbd>Ctrl</kbd> + <kbd>C</kbd> untuk copy.
 
 ---
 
-## 6. Badge dan Emoji
+## 6. Komponen Native dengan `data-component`
+
+Selain HTML biasa, renderer Hexaflate mendukung komponen native Flutter melalui atribut `data-component`. Format ini lebih stabil daripada CSS kompleks karena tidak bergantung pada browser layout engine.
+
+### Grid Responsif
+
+```html
+<div data-component="grid" data-columns="4" data-mobile-columns="2" data-gap="18">
+  <a data-component="menu-item"
+     href="hexaflate://navigate/product"
+     data-icon="https://example.com/promo.png"
+     data-label="Promo"
+     data-border-color="#22c55e">
+  </a>
+
+  <a data-component="menu-item"
+     href="hexaflate://navigate/product"
+     data-icon="https://example.com/pulsa.png"
+     data-label="Pulsa"
+     data-border-color="#22c55e">
+  </a>
+</div>
+```
+
+Atribut grid:
+
+| Atribut | Fungsi | Default |
+| --- | --- | --- |
+| `data-columns` | Jumlah kolom desktop/tablet | `4` |
+| `data-mobile-columns` | Jumlah kolom saat lebar kecil | mengikuti `data-columns` |
+| `data-gap` | Jarak antar item dalam pixel | `24 18` |
+
+### Menu Item
+
+```html
+<a data-component="menu-item"
+   href="hexaflate://navigate/product"
+   data-icon="https://example.com/icon.png"
+   data-label="Paket Data"
+   data-size="72"
+   data-icon-size="42"
+   data-radius="16"
+   data-border-width="2"
+   data-border-color="#22c55e"
+   data-text-color="#555555">
+</a>
+```
+
+Atribut menu item:
+
+| Atribut | Fungsi | Default |
+| --- | --- | --- |
+| `href` | Link tujuan, termasuk `hexaflate://` | kosong |
+| `data-icon` | URL gambar icon | kosong |
+| `data-label` | Label menu | teks elemen |
+| `data-size` | Ukuran kotak icon | `72` |
+| `data-icon-size` | Ukuran gambar icon | `42` |
+| `data-radius` | Border radius kotak icon | `16` |
+| `data-border-width` | Ketebalan border | `2` |
+| `data-border-color` | Warna border | warna primary theme |
+| `data-text-color` | Warna teks | warna teks theme |
+
+### Card dengan Elevation / Shadow
+
+```html
+<div data-component="card" data-variant="info" data-elevation="6" data-radius="20" data-padding="18">
+  <h3>Informasi Akun</h3>
+  <p>Halo {{nama}}, saldo Anda saat ini adalah {{saldo}}.</p>
+  <a data-component="button" data-variant="primary" href="hexaflate://navigate/history">Lihat Riwayat</a>
+</div>
+```
+
+Atribut card:
+
+| Atribut | Fungsi | Default |
+| --- | --- | --- |
+| `data-variant` | `primary`, `secondary`, `success`, `warning`, `danger`, `error`, atau `info` | `primary` |
+| `data-elevation` | Tinggi shadow native | `2` |
+| `data-radius` | Border radius card | `18` |
+| `data-padding` | Padding isi card | `18` |
+| `data-background` | Override warna background | sesuai variant |
+| `data-text-color` | Override warna teks | sesuai variant |
+| `data-border-color` | Override warna border | sesuai variant |
+
+### Button
+
+```html
+<a data-component="button" data-variant="success" href="hexaflate://navigate/deposit">
+  Deposit Sekarang
+</a>
+
+<a data-component="button" data-variant="outline" href="hexaflate://back">
+  Kembali
+</a>
+```
+
+Atribut button:
+
+| Atribut | Fungsi | Default |
+| --- | --- | --- |
+| `data-variant` | `primary`, `secondary`, `success`, `warning`, `danger`, `error`, `info`, `outline`, atau `ghost` | `primary` |
+| `data-radius` | Border radius tombol | `12` |
+| `data-padding-x` | Padding horizontal | `18` |
+| `data-padding-y` | Padding vertikal | `10` |
+
+### Badge / Chip
+
+```html
+<span data-component="badge" data-variant="success">Aktif</span>
+<span data-component="badge" data-variant="warning">Promo Terbatas</span>
+<span data-component="badge" data-variant="danger">Penting</span>
+```
+
+### Alert Native
+
+```html
+<div data-component="alert" data-variant="warning">
+  <strong>Perhatian:</strong> Pastikan nomor tujuan sudah benar sebelum transaksi.
+</div>
+```
+
+Variant alert sama dengan button dan card: `primary`, `secondary`, `success`, `warning`, `danger`, `error`, atau `info`.
+
+### Image Card
+
+```html
+<a data-component="image-card"
+   href="hexaflate://navigate/product"
+   data-image="https://example.com/banner.jpg"
+   data-title="Promo Paket Data"
+   data-height="160"
+   data-radius="18">
+</a>
+```
+
+Atribut image card:
+
+| Atribut | Fungsi | Default |
+| --- | --- | --- |
+| `data-image` | URL gambar utama | gambar `<img>` pertama |
+| `data-title` | Teks overlay di bawah gambar | teks elemen |
+| `data-height` | Tinggi card | `150` |
+| `data-radius` | Border radius | `18` |
+
+### Carousel Horizontal
+
+```html
+<div data-component="carousel" data-height="170" data-item-width="280" data-gap="12">
+  <a data-component="image-card"
+     href="hexaflate://navigate/product"
+     data-image="https://example.com/promo-1.jpg"
+     data-title="Promo Minggu Ini">
+  </a>
+
+  <a data-component="image-card"
+     href="hexaflate://navigate/deposit"
+     data-image="https://example.com/promo-2.jpg"
+     data-title="Bonus Deposit">
+  </a>
+</div>
+```
+
+Atribut carousel:
+
+| Atribut | Fungsi | Default |
+| --- | --- | --- |
+| `data-height` | Tinggi area carousel | `170` |
+| `data-item-width` | Lebar tiap item | `280` |
+| `data-gap` | Jarak antar item | `12` |
+
+Catatan penting:
+
+- Gunakan URL `https://` untuk gambar agar aman di Android.
+- Untuk layout kompleks, prioritaskan `data-component` dibanding CSS seperti `display:grid`, `position:absolute`, atau CSS animation.
+- Komponen native otomatis mengikuti theme aplikasi, termasuk dark mode dan warna primary.
+
+---
+
+## 7. Badge dan Emoji
 
 Badge bisa menggunakan gambar dari layanan seperti shields.io.
 
@@ -351,7 +530,7 @@ Rp € $ ¥ ₩ ₱
 
 ---
 
-## 7. Placeholder Data User
+## 8. Placeholder Data User
 
 Gunakan format `{{nama_variable}}` untuk menampilkan data user.
 
@@ -392,7 +571,7 @@ Placeholder bisa digunakan di teks, table, link, gambar, HTML, dan code block.
 
 ---
 
-## 8. Template Function Dasar
+## 9. Template Function Dasar
 
 Selain placeholder biasa, Markdown mendukung function di dalam `{{}}`.
 
@@ -446,7 +625,7 @@ Email diakhiri .com: {{endsWith(email, ".com")}}
 
 ---
 
-## 9. Fetch JSON dari HTTP API
+## 10. Fetch JSON dari HTTP API
 
 Markdown bisa mengambil JSON dari API menggunakan `fetchJson` atau `loadJson`.
 
@@ -536,7 +715,7 @@ Untuk array, gunakan index angka.
 
 ---
 
-## 10. Fetch Text
+## 11. Fetch Text
 
 Gunakan `fetchText` jika API mengembalikan teks biasa, HTML fragment, atau response bukan JSON.
 
@@ -561,7 +740,7 @@ Format argumen:
 
 ---
 
-## 11. POST, PUT, PATCH, DELETE
+## 12. POST, PUT, PATCH, DELETE
 
 Contoh `POST` JSON:
 
@@ -579,7 +758,7 @@ Jika body perlu memakai nilai user, gunakan `$kode`, `$saldo_raw`, `$email`, ata
 
 ---
 
-## 12. Data Processing dari JSON
+## 13. Data Processing dari JSON
 
 Setelah `loadJson`, data `$json` bisa diproses menggunakan function.
 
@@ -601,7 +780,7 @@ Company: {{path($json, "company.name")}}
 
 ---
 
-## 13. Regex
+## 14. Regex
 
 Regex berguna untuk validasi atau membersihkan data dari API.
 
@@ -643,7 +822,7 @@ Phone segment pertama: **{{regexFirst($json.phone, "[0-9]+")}}**
 
 ---
 
-## 14. Footnote
+## 15. Footnote
 
 ```markdown
 Ini kalimat dengan footnote.[^1]
@@ -653,7 +832,7 @@ Ini kalimat dengan footnote.[^1]
 
 ---
 
-## 15. Math Expression Sederhana
+## 16. Math Expression Sederhana
 
 Beberapa ekspresi LaTeX umum akan dikonversi menjadi simbol Unicode sederhana.
 
@@ -670,7 +849,7 @@ Catatan: ini bukan renderer LaTeX penuh. Gunakan untuk ekspresi sederhana saja.
 
 ---
 
-## 16. Contoh Lengkap Konten Promo Member
+## 17. Contoh Lengkap Konten Promo Member
 
 ```markdown
 # Halo {{nama}}
@@ -698,7 +877,7 @@ Catatan: ini bukan renderer LaTeX penuh. Gunakan untuk ekspresi sederhana saja.
 
 ---
 
-## 17. Contoh Lengkap dengan API
+## 18. Contoh Lengkap dengan API
 
 ```markdown
 # Cek Data API
@@ -720,7 +899,7 @@ Status member: **{{fetchJson("https://api.example.com/member?kode=$kode", "data.
 
 ---
 
-## 18. Tips Penggunaan
+## 19. Tips Penggunaan
 
 - Gunakan Markdown biasa untuk konten panjang agar mudah dibaca.
 - Gunakan HTML hanya untuk kebutuhan styling sederhana seperti card, warna, alignment, tombol, dan table khusus.
@@ -734,7 +913,7 @@ Status member: **{{fetchJson("https://api.example.com/member?kode=$kode", "data.
 
 ---
 
-## 19. Batasan
+## 20. Batasan
 
 - Ini bukan browser penuh seperti WebView HTML.
 - Tidak semua tag HTML dan CSS didukung.
