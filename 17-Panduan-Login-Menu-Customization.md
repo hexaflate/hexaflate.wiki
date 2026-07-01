@@ -1,6 +1,6 @@
 # Panduan **Login Menu Customization**
 
-Bagian ini menjelaskan bagaimana **halaman login** bisa dikustomisasi secara fleksibel.
+Bagian ini menjelaskan bagaimana **halaman login** bisa disesuaikan secara fleksibel.
 
 ---
 

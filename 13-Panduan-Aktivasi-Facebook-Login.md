@@ -259,7 +259,7 @@ Setelah App Live, semua user bisa menggunakan Facebook Login.
 
 ---
 
-## Checklist Final
+## Final Checklist
 
 - [ ] Facebook App dibuat
 - [ ] Facebook Login Use Case ditambahkan

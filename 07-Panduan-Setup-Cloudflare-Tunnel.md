@@ -15,7 +15,7 @@ Simple setup untuk mengekspos backend ke internet menggunakan Cloudflare Tunnel.
    ```
    Ganti `YOUR_TUNNEL_TOKEN` dengan token dari Cloudflare.
 
-3. **Konfigurasi Public Hostname**
+## Setup Public Hostname
    - Di dashboard tunnel, tab Public Hostname
    - Add hostname: `web.yourdomain.com` → `localhost:7630`
    - Jika localhost tidak work, coba `host.docker.internal:7630` atau `172.17.0.1:7630`

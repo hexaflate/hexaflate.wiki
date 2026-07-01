@@ -1,4 +1,4 @@
-# Panduan **Manajemen Member**
+# Panduan **Member Management**
 
 Modul ini digunakan admin untuk **melihat, memverifikasi, dan mengamankan akun member** secara detail. Semua aksi bersifat administratif dan tidak muncul di sisi user.
 
@@ -7,7 +7,7 @@ Modul ini digunakan admin untuk **melihat, memverifikasi, dan mengamankan akun m
 ## Akses Halaman
 
 1. Masuk ke **Panel Admin**
-2. Pilih menu **Manajemen Member**
+2. Pilih menu **Member Management**
 3. Klik tombol **Detail** pada salah satu member
 
 ---
@@ -31,9 +31,9 @@ Fungsi: *read-only reference* untuk admin.
 
 ---
 
-### 2. **Manajemen Sesi Perangkat**
+### 2. **Device Session Management**
 
-Tab **Sesi**
+Tab **Session**
 
 * Menampilkan daftar perangkat yang pernah login
 
@@ -48,7 +48,7 @@ Tab **Sesi**
 
 Aksi admin:
 
-* **Tandai Tidak Aman** → memaksa logout / flag security
+* **Mark as Unsafe** → memaksa logout / flag security
 * **Keluar** → revoke session aktif
 
 Digunakan untuk:
@@ -60,9 +60,9 @@ Digunakan untuk:
 
 ---
 
-### 3. **Verifikasi Identitas (KYC)**
+### 3. **Identity Verification (KYC)**
 
-Tab **Verifikasi**
+Tab **Verification**
 
 * Menampilkan dokumen:
 
@@ -70,26 +70,26 @@ Tab **Verifikasi**
   * **Selfie**
 * Status per dokumen:
 
-  * Proses
-  * Terverifikasi
-  * Ditolak
+  * Pending
+  * Verified
+  * Rejected
 
 Aksi admin per dokumen:
 
-* **Verifikasi**
-* **Proses**
-* **Tolak**
+* **Verify**
+* **Process**
+* **Reject**
 
 Catatan:
 
-* Status KTP dan Selfie **independen**
+* Status KTP dan Selfie **independent**
 * Admin bisa memverifikasi satu tanpa yang lain
 
 ![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766368833417-image.png?alt=media&token=895a8fa0-0592-41c8-8faa-993cdd424788)
 
 ---
 
-### 4. **Manajemen Referral**
+### 4. **Referral Management**
 
 Tab **Referral**
 

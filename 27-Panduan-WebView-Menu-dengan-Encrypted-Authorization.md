@@ -78,7 +78,7 @@ Cari menu item yang menggunakan route `/webview` (contoh: "Pulsa Transfer"), lal
 
 ---
 
-### 6. Expand Konfigurasi WebView
+### 6. Expand WebView Configuration
 
 ![Langkah 6 - Expand WebView](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step6-webview-config.png)
 
@@ -86,7 +86,7 @@ Di bagian **Navigasi**, pastikan route **WebView** dipilih.
 
 ---
 
-### 7. Expand Argumen WebView
+### 7. Expand WebView Arguments
 
 ![Langkah 7 - Expand Arguments](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step7-arguments-expanded.png)
 

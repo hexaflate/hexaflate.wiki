@@ -102,7 +102,7 @@ Setelah item dibuat, klik ikon **edit (pensil)**.
 
 Masuk ke bagian **Navigasi**:
 
-1. Pilih tipe **Rute**
+1. Pilih tipe **Route**
 2. Pilih **Route**: `Produk`
 3. Konfigurasi Produk:
 

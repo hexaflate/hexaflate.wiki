@@ -44,14 +44,14 @@ SQL_SERVER_HOST=host.docker.internal  # Windows/Mac
 SQL_SERVER_HOST=172.17.0.1           # Linux
 ```
 
-### C. SQL Server dengan IP Accessible
+### C. SQL Server dengan Accessible IP
 
 Langsung gunakan IP SQL Server:
 ```
 SQL_SERVER_HOST=<IP_SQL_SERVER>
 ```
 
-## Test Koneksi
+## Test Connection
 
 ```bash
 # Masuk ke container

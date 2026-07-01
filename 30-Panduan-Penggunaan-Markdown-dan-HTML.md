@@ -1,4 +1,4 @@
-# Panduan Penggunaan Markdown dan HTML
+# Markdown dan HTML Usage
 
 Panduan ini menjelaskan format Markdown yang didukung di Hexaflate, termasuk beberapa elemen HTML sederhana, placeholder `{{}}`, fetch JSON HTTP, pemrosesan data, dan regex.
 
@@ -601,7 +601,7 @@ Komisi rupiah: {{currency(komisi_raw)}}
 {{if(eq(kode, "OX0001"), "Member utama", "Member biasa")}}
 ```
 
-### Operator Perbandingan
+### Comparison Operators
 
 | Function | Fungsi |
 | --- | --- |

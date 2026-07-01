@@ -1,7 +1,7 @@
 
 # Kubernetes Setup (K3s)
 
-Menjalankan Hexaflate dengan 3 replika dan load balancing otomatis.
+Menjalankan Hexaflate dengan 3 replica dan load balancing otomatis.
 
 ## Install K3s
 

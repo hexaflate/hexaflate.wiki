@@ -114,7 +114,7 @@ Jika aplikasi sudah di Play Store, tambahkan juga SHA dari Google Play Console:
 
 ## Bagian 3: Konfigurasi Aplikasi
 
-Sebelum build, Anda perlu mengkonfigurasi aplikasi melalui portal.
+Sebelum build, lakukan konfigurasi aplikasi melalui portal.
 
 ### Langkah 1: Buka Konfigurasi
 

@@ -304,7 +304,7 @@ Sebagai admin, Anda dapat menandai member tertentu sebagai "aman" dari dashboard
 - Member yang sudah verifikasi dan aktif bertransaksi
 
 **Cara menandai:**
-- Buka halaman **Manajemen Member** di dashboard admin
+- Buka halaman **Member Management** di dashboard admin
 - Cari dan klik member yang ingin ditandai aman
 - Di modal detail user, klik tombol **"Tandai Aman"** atau **"Mark Device Safe"**
 - Status safety check member akan berubah menjadi **0** (aman)

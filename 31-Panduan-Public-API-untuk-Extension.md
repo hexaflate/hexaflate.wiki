@@ -1872,7 +1872,7 @@ const products = await api("/products?limit=100&search_term=telkomsel");
 
 ---
 
-## Checklist Keamanan Extension
+## Extension Security Checklist
 
 - Jangan expose `X-Token`, `Session-Key`, atau `Auth-Seed` di frontend publik.
 - Simpan credential hanya di backend extension atau secure storage yang disetujui owner server.

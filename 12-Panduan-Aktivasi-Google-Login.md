@@ -16,7 +16,7 @@ Aktivasi Google Sign-In menggunakan google-services.json.
 4. Masukkan SHA-1 dan SHA-256 dari keystore
 
 ### 2. Download google-services.json
-Setelah tambah SHA, download ulang `google-services.json` terbaru.
+Setelah menambahkan SHA, download ulang `google-services.json` terbaru.
 
 ### 3. Aktifkan di Portal
 1. Portal.hexaflate.com > App Rules
@@ -149,7 +149,7 @@ Setelah menambahkan SHA fingerprint:
 
 ---
 
-## Checklist Final
+## Final Checklist
 
 - [ ] Firebase Project sudah ada
 - [ ] Android App terdaftar di Firebase dengan package name benar

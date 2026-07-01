@@ -2,7 +2,7 @@
 
 ![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766366891006-image.png?alt=media&token=2b0c94bf-18f0-4b49-8efa-fb4e57ad5667)
 
-Bagian ini menjelaskan **cara kerja navigasi** sekaligus **cara mengonfigurasinya**, dengan definisi yang konsisten dengan perilaku sistem.
+Bagian ini menjelaskan **cara kerja navigasi** sekaligus **cara konfigurasi**, dengan definisi yang konsisten dengan perilaku sistem.
 
 ---
 

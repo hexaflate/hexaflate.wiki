@@ -1,6 +1,6 @@
-# Panduan Setup Redis Docker Container (Optional)
+# Panduan Setup Redis Docker Container (Opsional)
 
-Simple Redis setup untuk development lokal.
+Simple Redis setup untuk local development.
 
 ---
 
@@ -12,9 +12,9 @@ Simple Redis setup untuk development lokal.
 docker run -d --name redis -p 6379:6379 redis:latest
 ```
 
-### 2. Konfigurasi Hexaflate
+### 2. Hexaflate Configuration
 
-Di portal.hexaflate.com masukkan redis url:
+Di portal.hexaflate.com masukkan Redis URL:
 
 **Linux:**
 ```bash

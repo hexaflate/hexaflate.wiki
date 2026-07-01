@@ -1,4 +1,4 @@
-## Konfigurasi S3 Storage (Opsional)
+## S3 Storage Setup (Opsional)
 
 Konfigurasi S3 storage **hanya diperlukan untuk setup multi-cluster**. Jika Anda menjalankan single instance, lewati bagian ini.
 
@@ -8,7 +8,7 @@ S3 storage digunakan untuk:
 - Sinkronisasi data antar instance cluster
 - Menyimpan assets, verification images, dan markdown files
 
-### Konfigurasi S3
+### S3 Setup
 
 Login ke [portal.hexaflate.com](https://portal.hexaflate.com) dan atur konfigurasi berikut di menu Server Config:
 

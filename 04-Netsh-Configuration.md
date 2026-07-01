@@ -12,7 +12,7 @@ netsh interface portproxy add v4tov4 listenport=1433 listenaddress=0.0.0.0 conne
 
 Ganti `10.0.0.2` dengan IP SQL Server Anda.
 
-## Konfigurasi Hexaflate
+## Hexaflate Configuration
 
 Di portal.hexaflate.com:
 ```
@@ -59,7 +59,7 @@ Jika SQL Server ada di komputer yang sama dengan Docker, Anda tidak perlu netsh.
 
 ---
 
-## Konfigurasi
+## Configuration
 
 ### Langkah 1: Buka Command Prompt sebagai Administrator
 
@@ -88,7 +88,7 @@ Ganti `10.0.0.2` dengan IP SQL Server Anda.
 netsh advfirewall firewall add rule name="SQL Port Forward" protocol=TCP dir=in localport=1433 action=allow
 ```
 
-### Langkah 4: Konfigurasi Hexaflate
+### Langkah 4: Hexaflate Configuration
 
 Di portal.hexaflate.com, set:
 
@@ -127,7 +127,7 @@ Test-NetConnection -ComputerName localhost -Port 1433
 
 ---
 
-## Manajemen
+## Management
 
 ### Menghapus Port Forward
 

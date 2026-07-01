@@ -1,4 +1,4 @@
-# Panduan **Help / Bantuan Screen Configuration**
+# Panduan **Screen Configuration (Bantuan)**
 
 Halaman **Bantuan** mirip secara konsep dengan **Settings**, tetapi **lebih sederhana**:
 item di sini **hanya untuk membaca informasi**, bukan navigasi internal app.
@@ -21,7 +21,7 @@ Pada **Bantuan (Help Center)**, kamu bisa:
 Tidak ada:
 
 * Dinamis
-* Layar
+* Screen
 * Route internal
 
 ---
@@ -111,7 +111,7 @@ Contoh:
 
 > Catatan:
 > Tidak ada route internal di Bantuan.
-> Ini desain by intent agar Help tetap **read-only & safe**.
+> Ini **by design** agar Help tetap **read-only & safe**.
 
 ---
 

@@ -24,7 +24,7 @@ sudo socat TCP-LISTEN:1433,fork,reuseaddr TCP:10.0.0.2:1433
 
 Ganti `10.0.0.2` dengan IP SQL Server Anda.
 
-## Konfigurasi Hexaflate
+## Hexaflate Configuration
 
 Di portal.hexaflate.com:
 ```
@@ -32,7 +32,7 @@ SQL_SERVER_HOST=172.17.0.1
 SQL_SERVER_PORT=1433
 ```
 
-## Jalankan Otomatis
+## Auto-start on Boot
 
 Buat service systemd di `/etc/systemd/system/sql-forward.service`:
 ```ini
@@ -92,7 +92,7 @@ sudo dnf install socat
 
 ---
 
-## Konfigurasi
+## Configuration
 
 ### Langkah 1: Jalankan Socat
 
@@ -183,7 +183,7 @@ sudo systemctl status socat-sqlserver
 
 ---
 
-## Manajemen Service
+## Service Management
 
 ### Melihat Status
 

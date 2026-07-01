@@ -8,9 +8,9 @@ Bagian ini melanjutkan konfigurasi **Settings**, fokus pada **menambahkan Custom
 
 ## A. Menambahkan Custom Card
 
-1. **Panel Admin → Layout Aplikasi**
+1. **Panel Admin → App Layout**
 2. Masuk tab **Settings**
-3. Pilih section (contoh: **Keamanan**)
+3. Pilih section (contoh: **Security**)
 4. Klik **+ Tambah Custom Item**
 
 Akan muncul modal **Edit Custom Setting**.
@@ -39,7 +39,7 @@ Contoh:
 * Menentukan **section tempat card muncul**
 * Contoh:
 
-  * Keamanan
+  * Security
   * Notifikasi
   * Akun
   * Tampilan
@@ -100,9 +100,9 @@ Custom card **harus punya tujuan**. Ada dua opsi:
 
 ---
 
-### 6. Aktifkan Item
+### 6. Enable Item
 
-* Toggle **Aktifkan Item**
+* Toggle **Enable Item**
 * Jika nonaktif:
 
   * Card tidak tampil
