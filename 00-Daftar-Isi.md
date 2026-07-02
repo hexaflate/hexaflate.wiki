@@ -28,7 +28,7 @@ Untuk setup baru, ikuti urutan berikut:
 
 ---
 
-## Konfigurasi Aplikasi
+## App Configuration
 
 12. [Aktivasi Google Login](12-Panduan-Aktivasi-Google-Login)
 13. [Aktivasi Facebook Login](13-Panduan-Aktivasi-Facebook-Login)
