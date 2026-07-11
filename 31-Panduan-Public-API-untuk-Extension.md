@@ -11,35 +11,54 @@ API ini adalah boundary resmi untuk integrasi. Jangan membaca database Otomax at
 Gunakan URL backend yang sama dengan aplikasi mobile.
 
 ```text
-https://backend-domain-anda.com
+https://backend-domain-anda.com/v1
 ```
 
 Contoh endpoint penuh:
 
 ```text
-https://backend-domain-anda.com/products?limit=100&search_term=telkomsel
+https://backend-domain-anda.com/v1/products?limit=100&search_term=telkomsel
 ```
 
 ---
 
 ## Header Umum
 
-Sebagian besar endpoint user membutuhkan header berikut.
+Semua endpoint REST publik saat ini berada di bawah `/v1`. Header legacy seperti `X-Token`, `Session-Key`, `Auth-Seed`, dan `X-Firebase-Appcheck` tidak dipakai sebagai header publik di `/v1`. Gunakan satu header `Authorization`.
+
+Untuk endpoint yang membutuhkan user session:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
-Endpoint yang mengubah data biasanya juga membutuhkan App Check.
+Untuk endpoint yang juga membutuhkan Firebase App Check, gabungkan token App Check sebagai bagian keempat:
 
 ```http
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
-Endpoint monitoring seperti `/health` tidak membutuhkan header session.
+Format alternatif yang juga diterima adalah Base64 dari nilai di atas:
+
+```http
+Authorization: Bearer <base64-backend-x-token-identifier-key-appcheck>
+```
+
+Untuk fase login dan OTP, credential belum lengkap. Gunakan pola berikut:
+
+```http
+Authorization: <backend-x-token>
+```
+
+Saat mengirim OTP ke endpoint authenticate, login baru menghasilkan `identifier`, sedangkan `key` baru tersedia setelah OTP berhasil diverifikasi. Kirim `identifier` terpisah atau sebagai bagian kedua Authorization:
+
+```http
+Authorization: <backend-x-token>:<identifier>
+AppCheck: <firebase-app-check-token>
+```
+
+Endpoint monitoring seperti `/health` dan `/analytics/*` berada di root backend, bukan `/v1`, dan tidak membutuhkan header session.
 
 Untuk extension third-party, pola yang disarankan adalah extension menerima identitas user dari WebView encrypted authorization, lalu backend extension memanggil API Hexaflate hanya jika memang diberi akses oleh owner server.
 
@@ -51,16 +70,16 @@ Extension Hexaflate umumnya dibuka melalui menu dengan route WebView. Jadi exten
 
 Di admin panel, buka konfigurasi menu WebView, lalu isi URL dan Custom Headers. Placeholder bisa dipasang di URL maupun header. Saat user membuka WebView, aplikasi mengganti placeholder tersebut dengan nilai session/user yang sedang aktif.
 
-Peringatan: placeholder sensitif seperti `{{session_key}}`, `{{auth_seed}}`, `{{app_check_token}}`, dan `{{x_token}}` hanya boleh dikirim ke URL/domain yang dikenal dan dipercaya. Jangan memasang sensitive header atau query parameter pada URL acak, URL milik pihak yang tidak diverifikasi, atau halaman yang bisa diubah oleh pihak lain.
+Peringatan: placeholder sensitif seperti `{{identifier}}`, `{{key}}`, `{{app_check_token}}`, dan `{{x_token}}` hanya boleh dikirim ke URL/domain yang dikenal dan dipercaya. Jangan memasang sensitive header atau query parameter pada URL acak, URL milik pihak yang tidak diverifikasi, atau halaman yang bisa diubah oleh pihak lain.
 
 Placeholder penting untuk extension:
 
 | Placeholder | Isi |
 |---|---|
-| `{{session_key}}` | Session-Key user aktif. |
-| `{{auth_seed}}` | Auth-Seed user aktif. |
+| `{{identifier}}` | Identifier user aktif. |
+| `{{key}}` | Key session user aktif. |
 | `{{app_check_token}}` | Firebase App Check token dari aplikasi. |
-| `{{x_token}}` | X-Token backend. |
+| `{{x_token}}` | Token backend untuk bagian pertama Authorization. |
 | `{{user_id}}` atau `{{kode}}` | ID/kode user. |
 | `{{nama}}` | Nama user/toko. |
 | `{{email}}` | Email user jika tersedia. |
@@ -72,7 +91,7 @@ Placeholder penting untuk extension:
 Contoh mengirim credential lewat URL:
 
 ```text
-https://extension.example.com/start?user_id={{kode}}&session_key={{session_key}}&auth_seed={{auth_seed}}&app_check={{app_check_token}}
+https://extension.example.com/start?user_id={{kode}}&identifier={{identifier}}&key={{key}}&app_check={{app_check_token}}
 ```
 
 Contoh mengirim credential lewat Custom Headers:
@@ -80,13 +99,11 @@ Contoh mengirim credential lewat Custom Headers:
 ```json
 {
   "X-User-ID": "{{kode}}",
-  "Session-Key": "{{session_key}}",
-  "Auth-Seed": "{{auth_seed}}",
-  "X-Firebase-Appcheck": "{{app_check_token}}"
+  "Authorization": "{{x_token}}:{{identifier}}:{{key}}:{{app_check_token}}"
 }
 ```
 
-Jika extension perlu memanggil API Hexaflate dari server extension, extension bisa menerima nilai tersebut dari WebView, lalu backend extension meneruskannya sebagai header API. Jangan expose token dan session ke halaman publik di luar konteks WebView aplikasi.
+Jika extension perlu memanggil API Hexaflate dari server extension, extension bisa menerima nilai tersebut dari WebView, lalu backend extension meneruskannya sebagai header `Authorization` API. Jangan expose token dan session ke halaman publik di luar konteks WebView aplikasi.
 
 ---
 
@@ -152,9 +169,7 @@ Mengambil data user dari session yang sedang digunakan.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Request:
@@ -186,9 +201,7 @@ Mengambil nomor pengirim/sender yang terdaftar untuk user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Request:
@@ -216,10 +229,7 @@ Mengubah informasi profil user. Semua field body bersifat optional; kirim hanya 
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -256,10 +266,7 @@ Menambahkan nomor sender ke akun user. OTP harus sudah tersedia dari flow aplika
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -314,10 +321,7 @@ Meminta PIN untuk nomor milik user. Nomor harus terdaftar pada akun session ters
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -354,10 +358,7 @@ Memvalidasi PIN user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -394,10 +395,7 @@ Mengubah PIN user. PIN harus 6 digit angka.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -438,9 +436,7 @@ Mengambil daftar produk dan harga final untuk user session.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Query parameters:
@@ -490,9 +486,7 @@ Mengambil data operator.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Query parameters:
@@ -526,9 +520,7 @@ Mengambil list operator yang dapat dipakai untuk filter produk.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Request:
@@ -563,10 +555,7 @@ Melakukan pengecekan produk/tagihan sebelum transaksi.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -604,10 +593,7 @@ Membuat transaksi produk.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -647,10 +633,7 @@ Membuat transaksi combo. Beberapa flow memakai header tambahan `Product`.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Product: <kode-produk>
 Content-Type: application/json
 ```
@@ -686,9 +669,7 @@ Mengambil riwayat transaksi user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Query parameters:
@@ -735,9 +716,7 @@ Mengambil detail transaksi.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Query parameters:
@@ -774,9 +753,7 @@ Mengambil receipt transaksi.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Query parameters:
@@ -820,10 +797,7 @@ Membuat tiket deposit.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -857,9 +831,7 @@ Mengecek status tiket deposit.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Query parameters:
@@ -897,9 +869,7 @@ Mengambil saldo user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -918,10 +888,7 @@ Transfer saldo ke reseller lain.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -955,9 +922,7 @@ Mengambil mutasi saldo user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Query parameters:
@@ -1001,9 +966,7 @@ Mengambil jumlah poin user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -1022,10 +985,7 @@ Menukar poin.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -1057,7 +1017,7 @@ Mengambil informasi aturan penukaran poin.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
+Authorization: <backend-x-token>
 ```
 
 Response example:
@@ -1078,9 +1038,7 @@ Mengambil jumlah komisi user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -1099,10 +1057,7 @@ Menukar komisi.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -1134,9 +1089,7 @@ Mengambil daftar hadiah.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -1159,10 +1112,7 @@ Menukar hadiah.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -1194,9 +1144,7 @@ Mengecek hadiah yang sudah ditukar user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -1223,10 +1171,7 @@ Mendaftarkan kode referral.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -1255,9 +1200,7 @@ Mengambil daftar kode referral user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -1279,10 +1222,7 @@ Menghapus kode referral.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -1310,9 +1250,7 @@ Mengambil daftar downline dari referral user.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -1335,9 +1273,7 @@ Mengecek pemilik atau status kode referral.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Query parameters:
@@ -1373,10 +1309,7 @@ Menambahkan data piutang customer.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -1411,9 +1344,7 @@ Mengambil daftar piutang.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -1508,10 +1439,7 @@ Menambahkan catatan bookkeeping.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
-X-Firebase-Appcheck: <firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -1546,9 +1474,7 @@ Mengambil daftar bookkeeping.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-Session-Key: <session-key-user>
-Auth-Seed: <auth-seed-user>
+Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
 Response example:
@@ -1661,8 +1587,6 @@ Mengirim feedback dari user atau extension.
 Headers:
 
 ```http
-X-Token: <backend-x-token>
-X-Firebase-Appcheck: <firebase-app-check-token>
 Content-Type: application/json
 ```
 
@@ -1842,15 +1766,26 @@ Response example:
 ## Minimal Client JavaScript
 
 ```js
-const baseUrl = "https://backend-domain-anda.com";
+const baseUrl = "https://backend-domain-anda.com/v1";
+
+function authorizationHeader({ appCheckToken } = {}) {
+  const parts = [
+    process.env.HEXAFLATE_X_TOKEN,
+    process.env.HEXAFLATE_IDENTIFIER,
+    process.env.HEXAFLATE_KEY,
+  ];
+
+  if (appCheckToken) parts.push(appCheckToken);
+  return parts.join(":");
+}
 
 async function api(path, options = {}) {
-  const response = await fetch(`${baseUrl}${path}`, {
+  const response = await fetch(baseUrl + path, {
     ...options,
     headers: {
-      "X-Token": process.env.HEXAFLATE_X_TOKEN,
-      "Session-Key": process.env.HEXAFLATE_SESSION_KEY,
-      "Auth-Seed": process.env.HEXAFLATE_AUTH_SEED,
+      "Authorization": authorizationHeader({
+        appCheckToken: process.env.HEXAFLATE_APP_CHECK_TOKEN,
+      }),
       "Content-Type": "application/json",
       ...options.headers,
     },
@@ -1874,7 +1809,7 @@ const products = await api("/products?limit=100&search_term=telkomsel");
 
 ## Extension Security Checklist
 
-- Jangan expose `X-Token`, `Session-Key`, atau `Auth-Seed` di frontend publik.
+- Jangan expose nilai `Authorization`, `x_token`, `identifier`, `key`, atau App Check token di frontend publik.
 - Simpan credential hanya di backend extension atau secure storage yang disetujui owner server.
 - Gunakan HTTPS untuk semua request.
 - Catat semua transaksi extension dengan `trxid`, user id, IP, timestamp, dan response backend.

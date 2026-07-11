@@ -5,7 +5,7 @@ Fitur ini berguna untuk add-ons seperti **deposit via VA/QRIS** atau layanan ext
 Ada dua cara mengirim data user ke website WebView:
 
 1. **Encrypted Authorization** — data user dikirim dalam payload terenkripsi melalui placeholder `{{encrypted_authorization}}`.
-2. **Placeholder langsung** — nilai user dikirim apa adanya, misalnya `{{kode}}`, `{{nama}}`, atau `{{session_key}}`.
+2. **Placeholder langsung** — nilai user dikirim apa adanya, misalnya `{{kode}}`, `{{nama}}`, atau `{{identifier}}`.
 
 Keduanya bisa dipakai di **custom header** maupun **parameter query URL**.
 
@@ -104,7 +104,7 @@ Isi field **URL** dengan alamat website, contoh: `https://example.com/webview`
 
 Jika ingin mengirim nilai langsung lewat query parameter, placeholder bisa ditulis langsung di URL:
 ```http
-https://example.com/webview?idmember={{kode}}&token={{session_key}}
+https://example.com/webview?idmember={{kode}}&identifier={{identifier}}
 ```
 
 Jika ingin mengirim encrypted authorization lewat query parameter:
@@ -183,7 +183,7 @@ Placeholder langsung adalah nilai yang dikirim apa adanya, tanpa proses encrypt/
 {
   "X-Member-ID": "{{kode}}",
   "X-Member-Name": "{{nama}}",
-  "X-Session-Key": "{{session_key}}"
+  "Authorization": "{{x_token}}:{{identifier}}:{{key}}:{{app_check_token}}"
 }
 ```
 
@@ -191,18 +191,18 @@ Website akan menerima header seperti:
 ```http
 X-Member-ID: OX0001
 X-Member-Name: Budi
-X-Session-Key: abc123
+Authorization: backend-token:identifier-value:key-value:app-check-token
 ```
 
 ### Contoh di query parameter
 
 ```http
-https://example.com/webview?idmember={{kode}}&name={{nama}}&token={{session_key}}
+https://example.com/webview?idmember={{kode}}&name={{nama}}&identifier={{identifier}}
 ```
 
 Website akan menerima URL seperti:
 ```http
-https://example.com/webview?idmember=OX0001&name=Budi&token=abc123
+https://example.com/webview?idmember=OX0001&name=Budi&identifier=identifier-value
 ```
 
 ### Placeholder yang tersedia
@@ -218,10 +218,10 @@ https://example.com/webview?idmember=OX0001&name=Budi&token=abc123
 | `{{poin}}` | Poin user |
 | `{{alamat}}` | Alamat user |
 | `{{nama_pemilik}}` | Nama pemilik |
-| `{{session_key}}` | Session key dari aplikasi |
-| `{{auth_seed}}` | Auth seed dari aplikasi |
+| `{{identifier}}` | Identifier user aktif |
+| `{{key}}` | Key session user aktif |
 | `{{app_check_token}}` | Firebase App Check token |
-| `{{x_token}}` | X-Token aplikasi |
+| `{{x_token}}` | Token backend untuk bagian pertama Authorization |
 | `{{app_version}}` | Versi aplikasi |
 | `{{package_name}}` | Package name aplikasi |
 | `{{app_name}}` | Nama aplikasi |

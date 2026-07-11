@@ -649,7 +649,7 @@ Contoh dengan header:
 {{fetchJson(
   "https://api.example.com/member/$kode",
   "data.name",
-  {"Authorization":"Bearer $session_key", "X-User":"$kode"}
+  {"Authorization":"$x_token:$identifier:$key", "X-User":"$kode"}
 )}}
 ```
 
@@ -728,7 +728,7 @@ Dengan header:
 ```markdown
 {{fetchText(
   "https://api.example.com/notice?kode=$kode",
-  {"Authorization":"Bearer $session_key"}
+  {"Authorization":"$x_token:$identifier:$key"}
 )}}
 ```
 
@@ -748,7 +748,7 @@ Contoh `POST` JSON:
 {{fetchJson(
   "https://api.example.com/check",
   "message",
-  {"Content-Type":"application/json", "Authorization":"Bearer $session_key"},
+  {"Content-Type":"application/json", "Authorization":"$x_token:$identifier:$key"},
   "POST",
   {"kode":"$kode", "saldo":"$saldo_raw"}
 )}}
@@ -882,7 +882,7 @@ Catatan: ini bukan renderer LaTeX penuh. Gunakan untuk ekspresi sederhana saja.
 ```markdown
 # Cek Data API
 
-{{loadJson("https://api.example.com/member?kode=$kode&saldo=$saldo_raw", "", {"Authorization":"Bearer $session_key"})}}
+{{loadJson("https://api.example.com/member?kode=$kode&saldo=$saldo_raw", "", {"Authorization":"$x_token:$identifier:$key"})}}
 
 Nama API: **{{$json.data.name}}**
 Status: **{{$json.data.status}}**
@@ -894,7 +894,7 @@ Saldo API: **{{currency($json.data.balance)}}**
 Jika hanya ingin mengambil satu nilai:
 
 ```markdown
-Status member: **{{fetchJson("https://api.example.com/member?kode=$kode", "data.status", {"Authorization":"Bearer $session_key"})}}**
+Status member: **{{fetchJson("https://api.example.com/member?kode=$kode", "data.status", {"Authorization":"$x_token:$identifier:$key"})}}**
 ```
 
 ---
@@ -904,7 +904,7 @@ Status member: **{{fetchJson("https://api.example.com/member?kode=$kode", "data.
 - Gunakan Markdown biasa untuk konten panjang agar mudah dibaca.
 - Gunakan HTML hanya untuk kebutuhan styling sederhana seperti card, warna, alignment, tombol, dan table khusus.
 - Untuk data user di teks biasa, gunakan `{{nama}}`, `{{kode}}`, `{{saldo}}`.
-- Untuk data user di URL atau header API, gunakan `$nama`, `$kode`, `$saldo_raw`, `$email`.
+- Untuk data user di URL atau header API, gunakan `$nama`, `$kode`, `$saldo_raw`, `$email`, `$identifier`, dan `$key`. Untuk memanggil REST API Hexaflate, gunakan header `Authorization` dengan format `$x_token:$identifier:$key`.
 - Untuk query parameter angka, gunakan versi raw seperti `$saldo_raw` atau `$komisi_raw`.
 - Gunakan `loadJson` jika data API akan dipakai berkali-kali di halaman yang sama.
 - Gunakan `fetchJson` jika hanya butuh satu nilai dari API.

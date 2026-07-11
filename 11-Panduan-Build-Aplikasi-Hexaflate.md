@@ -129,7 +129,7 @@ Lengkapi semua informasi yang diperlukan:
 | ------------------ | --------------------------------------------- |
 | Identitas Aplikasi | Nama app, deskripsi, versi, build number      |
 | Warna Tema         | Light/dark seed color, splash colors          |
-| Pengaturan API     | Server name, fallback URLs (X-Token otomatis) |
+| Pengaturan API     | Server name, fallback URLs, token Authorization |
 | Informasi Tentang  | Judul, deskripsi, legal                       |
 | White Label        | Pilih distro (jika menggunakan white label)   |
 | Gambar Aset        | Logo, splash screen, notification icon        |
