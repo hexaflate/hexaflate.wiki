@@ -10,7 +10,7 @@ Fokus: mengatur **nominal deposit** dan **Syarat & Ketentuan** menggunakan **tek
 2. Klik tab **Deposit**
 3. Lihat **Pratinjau Menu Deposit** di kiri, konfigurasi di kanan
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367482752-image.png?alt=media&token=ab4ef6d5-03aa-4c45-9164-9f5ab4a022be)
+![Deposit Screen - Overview](assets/deposit-overview.png)
 
 ---
 
@@ -65,7 +65,7 @@ Di sini ada **3 mode konten**:
   * Syarat yang sering berubah
 * Isi URL Markdown, konten akan dirender otomatis
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367496978-image.png?alt=media&token=830611ee-ee54-4fd0-810e-087779b0ddfa)
+![Syarat & Ketentuan - Markdown URL](assets/deposit-markdown-url.png)
 
 ---
 

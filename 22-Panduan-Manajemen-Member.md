@@ -25,9 +25,9 @@ Tab **Detail**
 
 Fungsi: *read-only reference* untuk admin.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766368766919-image.png?alt=media&token=1745c3b9-47d9-404d-ba7c-99f7ba6365d4)
+![Informasi Dasar Member](assets/member-info-dasar.png)
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766368781759-image.png?alt=media&token=cb22c61b-90b7-41ac-8279-fdd336db3ae3)
+![Informasi Akun Member](assets/member-akun-info.png)
 
 ---
 
@@ -56,7 +56,7 @@ Digunakan untuk:
 * Deteksi Multiple Device
 * Pengamanan jika device mencurigakan
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766368800254-image.png?alt=media&token=e8ddb51d-66a7-4cda-940a-feaccb8ff20c)
+![Device Session Management](assets/member-session.png)
 
 ---
 
@@ -85,7 +85,7 @@ Catatan:
 * Status KTP dan Selfie **independent**
 * Admin bisa memverifikasi satu tanpa yang lain
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766368833417-image.png?alt=media&token=895a8fa0-0592-41c8-8faa-993cdd424788)
+![Identity Verification (KYC)](assets/member-verification.png)
 
 ---
 
@@ -100,4 +100,4 @@ Tab **Referral**
 
   * Status: *Member belum memiliki kode referral*
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766368845137-image.png?alt=media&token=9a9ee4cd-5ab9-414b-a1c2-c665a442bfec)
+![Referral Management](assets/member-referral.png)

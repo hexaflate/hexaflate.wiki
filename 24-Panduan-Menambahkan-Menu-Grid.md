@@ -20,7 +20,7 @@
 3. Masuk ke tab **Canvas**
 4. Pilih layar, contoh: `home (8 widget)`
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766364957024-image.png?alt=media&token=3d67b6c9-c612-47cf-8eb0-66a2e4e6d65b)
+![Menu Grid - Konfigurasi Frame](assets/menu-grid-frame.png)
 
 ---
 
@@ -56,7 +56,9 @@ Jika masih kosong:
   atau
 * Klik **Tambah Item Pertama**
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766364969678-image.png?alt=media&token=060bf30d-7296-45b9-9e76-8c506b3a2605)
+![Editor Menu - Buka Editor](assets/menu-grid-editor-btn.png)
+
+![Editor Menu - Tambah Item](assets/menu-grid-editor.png)
 
 ---
 
@@ -68,7 +70,7 @@ Muncul modal **Tambah Item Baru**:
   (digunakan untuk menu yang mengarah ke halaman/fitur)
 * **Submenu** hanya dipakai kalau ingin menu bertingkat
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766364998664-image.png?alt=media&token=389a1023-4430-4c6d-a5a3-9a5b1c4c8209)
+*Tambah Item Baru - klik Tambah Item di Editor Menu*
 
 ---
 
@@ -87,7 +89,7 @@ Setelah item dibuat, klik ikon **edit (pensil)**.
 * **Ikon**:
   Tempel URL icon atau pilih dari asset Hexaflate
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365020828-image.png?alt=media&token=dbac79a2-9959-4fbe-88be-d6284c999be5)
+![Edit Item - Identitas](assets/menu-grid-identitas.png)
 
 ---
 
@@ -117,7 +119,7 @@ Masuk ke bagian **Navigasi**:
 > * **URL** → buka web eksternal
 > * **Tidak Ada** → menu non-interaktif
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365040290-image.png?alt=media&token=7820e490-f56b-4028-9c44-cba81edb44c5)
+![Edit Item - Navigasi Route](assets/menu-grid-navigasi.png)
 
 ---
 

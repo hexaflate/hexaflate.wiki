@@ -2,7 +2,7 @@
 
 Bagian ini melanjutkan konfigurasi **Settings**, fokus pada **menambahkan Custom Card** yang bisa menavigasi user ke menu / screen tertentu.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367940256-image.png?alt=media&token=e111335d-5500-47c3-88ee-154271804f89)
+![Settings Screen - Overview](assets/settings-overview.png)
 
 ---
 
@@ -19,7 +19,7 @@ Akan muncul modal **Edit Custom Setting**.
 
 ## B. Field di Custom Setting
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367954462-image.png?alt=media&token=ca949fa0-aae3-4e33-946d-36aa365a7301)
+![Edit Custom Setting - Modal](assets/settings-custom-form.png)
 
 ### 1. Icon
 

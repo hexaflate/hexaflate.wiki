@@ -1,6 +1,6 @@
 # Panduan **Navigation Menu** (Konsep + Praktik)
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766366891006-image.png?alt=media&token=2b0c94bf-18f0-4b49-8efa-fb4e57ad5667)
+![Navigation Page - Full Overview](assets/navigation-full-page.png)
 
 Bagian ini menjelaskan **cara kerja navigasi** sekaligus **cara konfigurasi**, dengan definisi yang konsisten dengan perilaku sistem.
 
@@ -82,6 +82,8 @@ Di sini kamu mengatur:
 * Menu Utama (bottom navigation)
 * Menu Lainnya (overflow)
 
+![Masuk ke Navigation - Navigation tab](assets/navigation-masuk-ke-navigation.png)
+
 ---
 
 ## B. Gaya Menu (Visual Only)
@@ -92,6 +94,8 @@ Pilih salah satu **Gaya Menu**:
 * Bar Bawah Statis
 * Bar Bawah Geser
 * Bar Tengah Menonjol
+
+![Gaya Menu - Empat opsi style](assets/navigation-gaya-menu.png)
 
 ⚠️ Ini hanya **tampilan**, tidak memengaruhi logic navigasi.
 
@@ -106,6 +110,8 @@ Setiap item menu punya:
 * Jenis Navigasi
 * Target (screen / rute / URL)
 * Status aktif
+
+![Menu Utama - Bottom Navigation items](assets/navigation-menu-utama.png)
 
 ---
 
@@ -131,6 +137,8 @@ Setiap item menu punya:
 
 ➡️ Sekarang screen `trending` bisa dibuka user.
 
+![Tambah Item Menu Utama](assets/navigation-tambah-item.png)
+
 ---
 
 ## D. Warning: Layar Belum Ditambahkan ke Navigasi
@@ -153,6 +161,8 @@ Ini artinya:
 
 ⚠️ Bukan error, tapi **design guardrail**.
 
+![Warning - Layar Belum Ditambahkan ke Navigasi](assets/navigation-warning.png)
+
 ---
 
 ## E. Menu Lainnya (Overflow Menu)
@@ -168,3 +178,5 @@ Digunakan jika menu utama terlalu banyak.
 
   * Menggunakan **jenis navigasi yang sama**
   * Dinamis / Layar / Rute / URL
+
+![Menu Lainnya - Overflow Menu](assets/navigation-menu-lainnya.png)

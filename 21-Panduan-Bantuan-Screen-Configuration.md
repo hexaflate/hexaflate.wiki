@@ -5,7 +5,7 @@ item di sini **hanya untuk membaca informasi**, bukan navigasi internal app.
 
 ---
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766368196243-image.png?alt=media&token=c3a5d87f-de0b-40e4-a655-8ae44e73fd53)
+![Bantuan Screen - Overview](assets/bantuan-overview.png)
 ## Ringkasan Kapabilitas
 
 Pada **Bantuan (Help Center)**, kamu bisa:
@@ -64,6 +64,8 @@ Digunakan untuk memberi konteks ke user.
 ## C. Mengelola Topik Bantuan
 
 ### 3. Tambah Topik
+
+![Tambah Topik Bantuan](assets/bantuan-topik.png)
 
 Klik **+ Tambah Topik**.
 

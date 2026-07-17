@@ -21,6 +21,8 @@ Melakukan konfigurasi **global (aplikasi-wide)**, meliputi:
 
 Semua pengaturan di sini bersifat **global**, berlaku ke seluruh layar & widget.
 
+![Global Config - Overview](assets/global-config-overview.png)
+
 ---
 
 ## B. Mengatur Rounded Corner Global
@@ -33,6 +35,8 @@ Di bagian **Pengaturan Global**:
 
   * Contoh: `30px`
 
+![Border Radius Global - Pengaturan Global](assets/global-border-radius.png)
+
 ---
 
 ## C. Menambahkan Welcome Poster
@@ -40,6 +44,8 @@ Di bagian **Pengaturan Global**:
 ### 2. Buka Welcome Poster
 
 Scroll ke bagian **Welcome Poster**.
+
+![Welcome Poster Section](assets/global-config-welcome.png)
 
 Welcome Poster biasanya tampil:
 
@@ -52,6 +58,8 @@ Welcome Poster biasanya tampil:
 
 #### a. URL Gambar
 
+![URL Gambar Field](assets/global-url-gambar.png)
+
 Isi **URL Gambar**:
 
 ```
@@ -61,6 +69,8 @@ https://api.hexaflate.com/assets/xxxx.jpg
 Bisa upload dari asset Hexaflate.
 
 #### b. Judul
+
+![Judul Field](assets/global-judul.png)
 
 Contoh:
 
@@ -80,6 +90,8 @@ Welcome Poster **tidak berdiri sendiri**, ia memakai sistem navigasi yang sama s
 * Banner Slider
 
 ### 4. Pilih Route
+
+![Navigasi - Route Options](assets/global-navigasi.png)
 
 Pada field **Route**, pilih salah satu:
 

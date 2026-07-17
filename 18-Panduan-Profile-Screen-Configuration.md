@@ -42,7 +42,7 @@ Pilih salah satu **Layout Avatar**:
 
 Perubahan langsung terlihat di preview.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367718809-image.png?alt=media&token=508a3b86-a683-466c-b0f6-6fa1c8f6f2bc)
+![Layout Avatar - Pengaturan Avatar](assets/profile-layout-avatar.png)
 
 ---
 
@@ -66,7 +66,7 @@ Perubahan langsung terlihat di preview.
 
 Ini murni **UI visibility**, bukan akses data.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367727962-image.png?alt=media&token=c21bab42-3c88-4fac-8083-aa2f4f7fb612)
+![Kartu Informasi Profil](assets/profile-info-cards.png)
 
 ---
 
@@ -78,7 +78,7 @@ Ini murni **UI visibility**, bukan akses data.
 * Jika aktif → ikon settings muncul di header profil
 * Jika dimatikan → ikon settings hilang
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367736674-image.png?alt=media&token=75242e5d-59fb-4ef7-92e2-41a255f8af8e)
+![Settings Button - Action Buttons](assets/profile-settings-button.png)
 
 ---
 

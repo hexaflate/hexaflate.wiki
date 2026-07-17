@@ -44,7 +44,7 @@ Di panel **Properti → Layout & Dimensi**:
 * **Border Radius**: `12`
 * **Warna Background**: `#ffffff` (opsional)
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365422665-image.png?alt=media&token=fbb0952f-c4c3-4227-b740-ae99b5032929)
+![Banner Slider - Layout & Dimensi](assets/banner-layout-dimensi.png)
 
 ---
 
@@ -97,7 +97,7 @@ Di bagian **Gambar & Judul**:
   Contoh:
   `Promo Spesial`
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365485398-image.png?alt=media&token=7ed50a32-14f9-424c-bd03-3cf2420cada5)
+*Gambar & Judul - dapat diakses melalui modal Kelola Banner*
 
 ---
 
@@ -114,7 +114,7 @@ Masuk ke **Styling Judul**:
 
 Digunakan untuk kontras judul di atas gambar.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365502968-image.png?alt=media&token=85c3cdb1-c6fd-424c-8b77-38ad4c803694)
+*Styling Judul - dapat diakses melalui modal Kelola Banner*
 
 ---
 
@@ -152,7 +152,7 @@ Masuk ke **Navigasi**:
 
 Pilih sesuai kebutuhan menu.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365539772-image.png?alt=media&token=6ae360b7-da09-4d14-a07a-e76f2cf0b1e1)
+![Opsi Banner - Auto-slide](assets/banner-opsi.png)
 
 ---
 

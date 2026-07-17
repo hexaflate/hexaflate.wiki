@@ -4,7 +4,7 @@ Bagian ini menjelaskan bagaimana **halaman login** bisa disesuaikan secara fleks
 
 ---
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367241364-image.png?alt=media&token=ff545e04-d0c8-40d2-a92d-a6acb278b199)
+![Login Page - Overview](assets/login-page-overview.png)
 
 ## Ringkasan Kemampuan Login
 
@@ -126,7 +126,7 @@ Pilih salah satu:
 
 Perubahan langsung terlihat di preview login (clear cache jika tidak berubah)
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766367256359-image.png?alt=media&token=8cc09aa4-8c87-4e3a-8940-c21a7d664592)
+![Tombol Customer Service - Posisi](assets/login-cs-button.png)
 
 ---
 

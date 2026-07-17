@@ -2,7 +2,9 @@
 
 Modul **Broadcast** dipakai admin untuk mengirim **notifikasi massal** ke user, dengan konten **dinamis per-user** dan opsi navigasi terbatas demi keamanan.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766369027729-image.png?alt=media&token=018dc032-2e8c-493b-9bb0-eb7aa94f7fc7)
+![Broadcast Center - Overview](assets/broadcast-overview.png)
+
+![Broadcast - Kirim Form](assets/broadcast-form.png)
 
 ---
 

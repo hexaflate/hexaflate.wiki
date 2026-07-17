@@ -8,7 +8,7 @@ Dashboard keamanan Hexaflate menyediakan berbagai fitur untuk melindungi aplikas
 
 ### 1. Buka Halaman Security
 
-![Dashboard Overview](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step1-dashboard-overview.png)
+![Dashboard Overview](assets/sec-dashboard-overview.png)
 
 Buka halaman security dashboard melalui menu **Pengaturan Aplikasi** → tab **Fitur & Limit**.
 
@@ -20,14 +20,14 @@ Di halaman ini, Anda akan melihat berbagai opsi keamanan yang bisa diaktifkan at
 
 ### 2. Fitur Verifikasi KTP & Selfie
 
-![Verification Features](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step2-verification-features.png)
+![Verification Features](assets/sec-verification.png)
 
 **Fitur Verifikasi** memungkinkan member untuk memverifikasi identitas mereka dengan upload foto KTP dan selfie.
 
 
 ### 3. Aktifkan Fitur Verifikasi
 
-![Enable Verification](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step3-enable-verification.png)
+*Enable Verification - included in verification screenshot*
 
 Klik toggle button untuk **mengaktifkan** fitur verifikasi.
 
@@ -46,7 +46,7 @@ Klik toggle button untuk **mengaktifkan** fitur verifikasi.
 
 ### 4. Fitur Liveness Detection
 
-![Enable Liveness](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step4-enable-liveness.png)
+![Liveness Detection](assets/sec-liveness.png)
 
 **Liveness Detection** adalah fitur tambahan untuk memastikan selfie yang diupload adalah foto asli dari orang yang sedang melakukan verifikasi, bukan foto dari foto lain atau video rekaman.
 
@@ -68,7 +68,7 @@ Klik toggle button untuk **mengaktifkan** fitur verifikasi.
 
 ### 5. Fitur Biometric (Sidik Jari / Face ID)
 
-![Enable Biometric](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step5-enable-biometric.png)
+![Enable Biometric](assets/sec-biometric.png)
 
 **Fitur Biometric** memungkinkan member menggunakan sidik jari atau face ID untuk login dan melakukan transaksi.
 
@@ -92,7 +92,7 @@ Klik toggle button untuk **mengaktifkan** fitur verifikasi.
 
 ### 6. Maksimal Total Transaksi & Per Transaksi
 
-![Transaction Limits](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step6-transaction-limits.png)
+![Transaction Limits](assets/sec-transaction-limits.png)
 
 Anda dapat mengatur **batasan transaksi** untuk member yang belum ditandai sebagai "aman" oleh sistem.
 
@@ -132,7 +132,7 @@ Anda dapat mengatur **batasan transaksi** untuk member yang belum ditandai sebag
 
 ### 7. Blokir Registrasi Agen untuk Unverified
 
-![Block Unverified Registration](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step7-block-unverified-reg.png)
+![Block Features](assets/sec-block-features.png)
 
 **Apa fungsinya:**
 - Memblokir member yang belum verifikasi untuk mendaftarkan downline (agen baru)
@@ -156,7 +156,7 @@ Anda dapat mengatur **batasan transaksi** untuk member yang belum ditandai sebag
 
 ### 8. Blokir Transfer Balance untuk Unverified
 
-![Block Unverified Transfer](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step8-block-unverified-transfer.png)
+*Block Unverified Transfer - included in block features screenshot*
 
 **Apa fungsinya:**
 - Memblokir member yang belum verifikasi untuk transfer balance ke member lain
@@ -186,7 +186,7 @@ Anda dapat mengatur **batasan transaksi** untuk member yang belum ditandai sebag
 
 ### 9. Simpan Semua Perubahan
 
-![Save Configuration](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8255f49/assets/wiki/sec-step9-save-configuration.png)
+![Save Configuration](assets/sec-save.png)
 
 Setelah mengatur semua fitur keamanan sesuai kebutuhan, klik tombol **"Simpan Semua Konfigurasi"** di bagian atas halaman.
 
@@ -291,7 +291,7 @@ Setelah mengatur semua fitur keamanan sesuai kebutuhan, klik tombol **"Simpan Se
 
 ### 10. Tandai Device sebagai Aman dari Member Management
 
-![Mark Device Safe](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@01d3d3c/assets/wiki/sec-step10-mark-device-safe.png)
+![Device Session - Mark Safe](assets/sec-mark-safe.png)
 
 Sebagai admin, Anda dapat menandai member tertentu sebagai "aman" dari dashboard backend. Member yang ditandai aman akan:
 

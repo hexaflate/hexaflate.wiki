@@ -1,4 +1,4 @@
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766085732833-528046574-11599fa7-2ba9-4642-9fe9-77f480b9562a.png?alt=media&token=77f9b71c-4be0-413c-946e-6abf873caa85)
+![image](assets\otomax-hexaflate.png)
 # Hexaflate
 
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)

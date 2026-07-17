@@ -27,7 +27,7 @@ Semua dilakukan **tanpa menyentuh widget canvas**.
 
 Masuk ke mode **Screen Settings (Beranda)**.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365952217-image.png?alt=media&token=7e428ad1-03f7-44d6-b1b1-4cfcc17752c9)
+![Masuk ke Pengaturan Header - Settings button](assets/header-canvas-settings.png)
 
 ---
 
@@ -47,7 +47,7 @@ Di bagian **Basic Settings**:
 
 Perubahan langsung terlihat di preview.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365962404-image.png?alt=media&token=b9034319-de1d-47a0-b06e-6015a8da7345)
+![Basic Settings - Screen Title & Header Style](assets/header-basic-settings.png)
 
 ---
 
@@ -60,7 +60,7 @@ Masih di **Basic Settings**:
 
 Berpengaruh ke tinggi background.
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365969689-image.png?alt=media&token=9cc10932-6b3f-4529-a62c-eb6f25ee758b)
+*Catatan: Fitur Header Image Height tidak tersedia di versi preview ini.*
 
 ---
 
@@ -86,7 +86,7 @@ Opsi tambahan:
 * ✅ **Header Fade**
 * ✅ **Drag Handle**
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766365994561-image.png?alt=media&token=8ab175b5-b199-487d-869a-fd3fb3c383d4)
+![Display Options - Balance Card Variant](assets/header-display-options.png)
 
 ---
 
@@ -106,7 +106,7 @@ Cocok untuk:
 * Komisi
 * E-wallet
 
-![image](https://firebasestorage.googleapis.com/v0/b/hexcate-mother-base.firebasestorage.app/o/assets%2F1766366002148-image.png?alt=media&token=1e487371-2a6d-440a-bc15-90d9e8ffb494)
+![Alternatif - Header Display Type dengan Menu Icons](assets/header-menu-grid-4.png)
 
 ---
 
@@ -139,9 +139,13 @@ Untuk menambah:
 
 Action button bersifat **ikon cepat**, bukan menu utama.
 
+![Action Buttons Configuration](assets/header-action-buttons.png)
+
 ---
 
 ## E. Mengganti Background Image Header
+
+![Header Background Settings](assets/header-background.png)
 
 ### 5. Header Background
 

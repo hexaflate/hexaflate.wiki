@@ -40,7 +40,9 @@ Gunakan placeholder langsung hanya jika website memang membutuhkan nilai mentah 
 
 ### 1. Buka Canvas dan Pilih Widget Menu
 
-![Langkah 1 - Buka Canvas](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step1-canvas-page.png)
+![Langkah 1 - Buka Canvas](assets/enc-canvas-overview.png)
+
+*Canvas aktif dengan tab Canvas dipilih.*
 
 Masuk ke **Layout Aplikasi** → tab **Canvas**, pilih layar yang ingin diedit.
 
@@ -48,7 +50,7 @@ Masuk ke **Layout Aplikasi** → tab **Canvas**, pilih layar yang ingin diedit.
 
 ### 2. Pilih Widget Menu
 
-![Langkah 2 - Pilih Menu](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step2-menu-selected.png)
+![Langkah 2 - Pilih Menu](assets/enc-menu-selected.png)
 
 Klik widget **Grup Menu** di canvas.
 
@@ -56,15 +58,15 @@ Klik widget **Grup Menu** di canvas.
 
 ### 3. Expand Menu Items
 
-![Langkah 3 - Expand Items](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step3-menu-items-expanded.png)
+![Langkah 3-4 - Item Menu & Buka Editor](assets/enc-editor-button.png)
 
-Di panel properti kanan, klik **Item Menu** untuk melihat daftar menu.
+Di panel properti kanan, klik **Item Menu** untuk melihat daftar menu, lalu klik **Buka Editor Menu**.
 
 ---
 
 ### 4. Buka Editor Menu
 
-![Langkah 4 - Buka Editor](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step4-menu-editor-opened.png)
+![Langkah 4 - Editor Menu](assets/enc-editor-opened.png)
 
 Klik tombol **Buka Editor Menu**.
 
@@ -72,7 +74,7 @@ Klik tombol **Buka Editor Menu**.
 
 ### 5. Edit Menu Item dengan Route WebView
 
-![Langkah 5 - Edit Menu](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step5-menu-item-editing.png)
+![Langkah 5 - Edit Menu](assets/enc-menu-editing.png)
 
 Cari menu item yang menggunakan route `/webview` (contoh: "Pulsa Transfer"), lalu klik tombol **Edit**.
 
@@ -80,7 +82,7 @@ Cari menu item yang menggunakan route `/webview` (contoh: "Pulsa Transfer"), lal
 
 ### 6. Expand WebView Configuration
 
-![Langkah 6 - Expand WebView](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step6-webview-config.png)
+![Langkah 6 - WebView Config](assets/enc-webview-config.png)
 
 Di bagian **Navigasi**, pastikan route **WebView** dipilih.
 
@@ -88,7 +90,7 @@ Di bagian **Navigasi**, pastikan route **WebView** dipilih.
 
 ### 7. Expand WebView Arguments
 
-![Langkah 7 - Expand Arguments](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step7-arguments-expanded.png)
+![Langkah 7 - WebView Arguments](assets/enc-arguments.png)
 
 Klik **Argumen (/webview)** untuk membuka konfigurasi WebView.
 
@@ -96,9 +98,9 @@ Klik **Argumen (/webview)** untuk membuka konfigurasi WebView.
 
 ### 8. Isi URL Website
 
-![Langkah 8 - Scroll ke URL](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step8-scrolled.png)
+![Langkah 8-9 - URL field](assets/enc-url-field.png)
 
-![Langkah 9 - Ganti URL](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step9-url-changed.png)
+Isi field **URL** dengan alamat website.
 
 Isi field **URL** dengan alamat website, contoh: `https://example.com/webview`
 
@@ -116,7 +118,7 @@ https://example.com/webview?authorization={{encrypted_authorization}}
 
 ### 9. Aktifkan Encrypted Authorization
 
-![Langkah 10 - Toggle Button](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step10-encrypted-auth-toggle.png)
+![Langkah 9-10 - Encrypted Auth Toggle](assets/enc-auth-toggle.png)
 
 Scroll ke bawah, cari toggle **Encrypted Authorization Header**.
 
@@ -124,17 +126,13 @@ Scroll ke bawah, cari toggle **Encrypted Authorization Header**.
 
 ### 10. Klik Toggle untuk Mengaktifkan
 
-![Langkah 11 - Toggle Enabled](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step11-toggle-enabled.png)
-
 Klik toggle tersebut. Sistem akan generate private key blob secara otomatis.
 
 ---
 
 ### 11. Copy Private Key Blob
 
-![Langkah 12 - Private Key Visible](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step12-private-key-visible.png)
-
-![Langkah 13 - Copy Key](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step13-copy-key-clicked.png)
+![Langkah 11 - Copy Private Key](assets/enc-private-key.png)
 
 Klik tombol **Copy privateKey** untuk menyalin private key blob. **Kirim key ini ke developer website** untuk decrypt.
 
@@ -142,17 +140,11 @@ Klik tombol **Copy privateKey** untuk menyalin private key blob. **Kirim key ini
 
 ### 12. Simpan Menu Item
 
-![Langkah 14 - Simpan Item](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step14-item-saved.png)
-
 Klik tombol **Simpan** di pojok kanan bawah editor menu item.
 
 ---
 
 ### 13. Simpan Menu Editor
-
-![Langkah 15 - Back to List](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step15-back-to-menu-list.png)
-
-![Langkah 16 - Simpan Menu](https://cdn.jsdelivr.net/gh/hexaflate/hexaflate@8398571ed4fddc5faa2801c3cb1007854ffff252/assets/wiki/enc-step16-menu-saved.png)
 
 Klik tombol **Simpan** di menu editor utama untuk menyimpan semua perubahan.
 
