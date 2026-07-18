@@ -1,0 +1,224 @@
+{
+  "overview": [
+    {
+      "file": "Home.md",
+      "title": "Hexaflate",
+      "description": "Solusi aplikasi mobile untuk sistem Otomax",
+      "order": 0
+    },
+    {
+      "file": "Daftar-Isi.md",
+      "title": "Daftar Isi",
+      "description": "Dokumentasi lengkap untuk setup dan penggunaan Hexaflate",
+      "order": 1
+    }
+  ],
+  "setup": [
+    {
+      "file": "Panduan-Setup-Redis-Docker-Container.md",
+      "title": "Panduan Setup Redis Docker Container",
+      "description": "Simple Redis setup untuk local development",
+      "order": 1
+    },
+    {
+      "file": "Panduan-Koneksi-SQL-Server-dari-Docker.md",
+      "title": "Panduan Koneksi SQL Server dari Docker",
+      "description": "Konfigurasi koneksi SQL Server dari container Docker",
+      "order": 2
+    },
+    {
+      "file": "Cek-Docker-Bridge-IP.md",
+      "title": "Cek Docker Bridge IP",
+      "description": "Cara mengecek IP bridge Docker untuk koneksi jaringan",
+      "order": 3
+    },
+    {
+      "file": "Netsh-Configuration.md",
+      "title": "Netsh Configuration",
+      "description": "Port forwarding dengan Netsh untuk Windows",
+      "order": 4
+    },
+    {
+      "file": "Socat-Configuration.md",
+      "title": "Socat Configuration",
+      "description": "Port forwarding dengan Socat untuk Linux",
+      "order": 5
+    },
+    {
+      "file": "Panduan-Setup-Backend-Hexaflate.md",
+      "title": "Panduan Setup Backend Hexaflate",
+      "description": "Menjalankan backend Hexaflate",
+      "order": 6
+    },
+    {
+      "file": "Panduan-Setup-Cloudflare-Tunnel.md",
+      "title": "Panduan Setup Cloudflare Tunnel",
+      "description": "Setup Cloudflare Tunnel untuk akses publik",
+      "order": 7
+    },
+    {
+      "file": "Panduan-Setup-Nginx-Proxy-Manager.md",
+      "title": "Panduan Setup Nginx Proxy Manager",
+      "description": "Setup Nginx Proxy Manager untuk reverse proxy",
+      "order": 8
+    },
+    {
+      "file": "Panduan-Setup-Kubernetes.md",
+      "title": "Panduan Setup Kubernetes",
+      "description": "Setup Kubernetes cluster untuk Hexaflate",
+      "order": 9
+    },
+    {
+      "file": "Konfigurasi-S3-Storage.md",
+      "title": "Konfigurasi S3 Storage",
+      "description": "Konfigurasi penyimpanan S3 untuk file upload",
+      "order": 10
+    },
+    {
+      "file": "Panduan-Build-Aplikasi-Hexaflate.md",
+      "title": "Panduan Build Aplikasi Hexaflate",
+      "description": "Build aplikasi Android dari setup Firebase hingga download APK/AAB",
+      "order": 11
+    }
+  ],
+  "configuration": [
+    {
+      "file": "Panduan-Aktivasi-Google-Login.md",
+      "title": "Panduan Aktivasi Google Login",
+      "description": "Cara mengaktifkan Google Login di aplikasi Hexaflate",
+      "order": 1
+    },
+    {
+      "file": "Panduan-Aktivasi-Facebook-Login.md",
+      "title": "Panduan Aktivasi Facebook Login",
+      "description": "Cara mengaktifkan Facebook Login di aplikasi Hexaflate",
+      "order": 2
+    },
+    {
+      "file": "Panduan-Global-Config-dan-Welcome-Poster.md",
+      "title": "Panduan Global Config dan Welcome Poster",
+      "description": "Konfigurasi global dan pengaturan welcome poster",
+      "order": 3
+    },
+    {
+      "file": "Panduan-Navigation-Menu.md",
+      "title": "Panduan Navigation Menu",
+      "description": "Kustomisasi menu navigasi aplikasi Hexaflate",
+      "order": 4
+    },
+    {
+      "file": "Panduan-Kustomisasi-Screen-Header.md",
+      "title": "Panduan Kustomisasi Screen Header",
+      "description": "Kustomisasi header screen aplikasi",
+      "order": 5
+    },
+    {
+      "file": "Panduan-Login-Menu-Customization.md",
+      "title": "Panduan Login Menu Customization",
+      "description": "Kustomisasi tampilan menu login",
+      "order": 6
+    },
+    {
+      "file": "Panduan-Profile-Screen-Configuration.md",
+      "title": "Panduan Profile Screen Configuration",
+      "description": "Konfigurasi tampilan profile screen",
+      "order": 7
+    },
+    {
+      "file": "Panduan-Settings-Screen-\u2013-Custom-Card.md",
+            "title": "Panduan Settings Screen \u2013 Custom Card",
+      "description": "Kustomisasi settings screen dengan custom card",
+      "order": 8
+    },
+    {
+      "file": "Panduan-Deposit-Screen-Customization.md",
+      "title": "Panduan Deposit Screen Customization",
+      "description": "Kustomisasi tampilan deposit screen",
+      "order": 9
+    },
+    {
+      "file": "Panduan-Bantuan-Screen-Configuration.md",
+      "title": "Panduan Bantuan Screen Configuration",
+      "description": "Konfigurasi tampilan bantuan screen",
+      "order": 10
+    }
+  ],
+  "content": [
+    {
+      "file": "Panduan-Manajemen-Member.md",
+      "title": "Panduan Manajemen Member",
+      "description": "Manajemen data member dalam aplikasi Hexaflate",
+      "order": 1
+    },
+    {
+      "file": "Panduan-Menambahkan-Banner-Slider.md",
+      "title": "Panduan Menambahkan Banner Slider",
+      "description": "Cara menambahkan banner slider ke aplikasi",
+      "order": 2
+    },
+    {
+      "file": "Panduan-Menambahkan-Menu-Grid.md",
+      "title": "Panduan Menambahkan Menu Grid",
+      "description": "Cara menambahkan menu grid ke aplikasi",
+      "order": 3
+    },
+    {
+      "file": "Panduan-Menambahkan-Widget-Judul-di-Menu-Hexaflate.md",
+      "title": "Panduan Menambahkan Widget Judul di Menu Hexaflate",
+      "description": "Cara menambahkan widget judul di menu Hexaflate",
+      "order": 4
+    },
+    {
+      "file": "Panduan-Broadcast-Push-Notification.md",
+      "title": "Panduan Broadcast Push Notification",
+      "description": "Mengirim broadcast push notification ke pengguna",
+      "order": 5
+    },
+    {
+      "file": "Panduan-WebView-Menu-dengan-Encrypted-Authorization.md",
+      "title": "Panduan WebView Menu dengan Encrypted Authorization",
+      "description": "Setup WebView menu dengan authorization terenkripsi",
+      "order": 6
+    },
+    {
+      "file": "Panduan-Dashboard-Keamanan-Anti-Scam.md",
+      "title": "Panduan Dashboard Keamanan Anti-Scam",
+      "description": "Dashboard keamanan dan fitur anti-scam",
+      "order": 7
+    },
+    {
+      "file": "Panduan-WebView-JavaScript-Bridge-untuk-Navigasi.md",
+      "title": "Panduan WebView JavaScript Bridge untuk Navigasi",
+      "description": "Menggunakan JavaScript Bridge untuk navigasi WebView",
+      "order": 8
+    },
+    {
+      "file": "Panduan-Penggunaan-Markdown-dan-HTML.md",
+      "title": "Panduan Penggunaan Markdown dan HTML",
+      "description": "Panduan penggunaan Markdown dan HTML di konten aplikasi",
+      "order": 9
+    }
+  ],
+  "developer": [
+    {
+      "file": "Panduan-Public-API-untuk-Extension.md",
+      "title": "Panduan Public API untuk Extension",
+      "description": "Dokumentasi API publik untuk pengembangan extension",
+      "order": 1
+    }
+  ],
+  "legal": [
+    {
+      "file": "Kebijakan-Privasi.md",
+      "title": "Kebijakan Privasi",
+      "description": "Kebijakan privasi aplikasi Hexaflate",
+      "order": 1
+    },
+    {
+      "file": "Perjanjian-Layanan.md",
+      "title": "Perjanjian Layanan",
+      "description": "Perjanjian layanan aplikasi Hexaflate",
+      "order": 2
+    }
+  ]
+}

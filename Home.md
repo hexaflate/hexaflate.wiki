@@ -1,4 +1,4 @@
-# Hexaflate
+﻿# Hexaflate
 
 [![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org)
@@ -153,11 +153,11 @@ Backend Hexaflate berjalan sebagai Docker container yang terhubung ke:
 
 Untuk memulai setup Hexaflate, ikuti panduan berikut secara berurutan:
 
-1. [Daftar Isi](00-Daftar-Isi)
-2. [Panduan Setup Redis](01-Panduan-Setup-Redis-Docker-Container)
-3. [Panduan Koneksi SQL Server dari Docker](02-Panduan-Koneksi-SQL-Server-dari-Docker)
-4. [Panduan Setup Backend](06-Panduan-Setup-Backend-Hexaflate)
-5. [Panduan Build Aplikasi](11-Panduan-Build-Aplikasi-Hexaflate)
+1. [Daftar Isi](Daftar-Isi)
+2. [Panduan Setup Redis](Panduan-Setup-Redis-Docker-Container)
+3. [Panduan Koneksi SQL Server dari Docker](Panduan-Koneksi-SQL-Server-dari-Docker)
+4. [Panduan Setup Backend](Panduan-Setup-Backend-Hexaflate)
+5. [Panduan Build Aplikasi](Panduan-Build-Aplikasi-Hexaflate)
 
 ---
 
@@ -173,3 +173,5 @@ Untuk demo, bantuan instalasi, atau custom app builds:
 ## Lisensi
 
 Hexaflate adalah software proprietary yang dikembangkan oleh tim Hexaflate.
+
+

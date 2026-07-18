@@ -1,4 +1,4 @@
-# Perjanjian Layanan — Hexaflate
+﻿# Perjanjian Layanan — Hexaflate
 
 **Versi:** 1.0  
 **Tanggal Berlaku:** 18 Juli 2026  
@@ -363,3 +363,5 @@ Untuk pertanyaan mengenai perjanjian ini, silakan hubungi:
 ---
 
 *© 2026 Tim Hexaflate. Hak cipta dilindungi undang-undang.*
+
+
