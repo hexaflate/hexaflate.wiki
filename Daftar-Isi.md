@@ -36,10 +36,11 @@ Untuk setup baru, ikuti urutan berikut:
 15. [Navigation Menu](Panduan-Navigation-Menu)
 16. [Kustomisasi Screen Header](Panduan-Kustomisasi-Screen-Header)
 17. [Login Menu Customization](Panduan-Login-Menu-Customization)
-18. [Profile Screen Configuration](Panduan-Profile-Screen-Configuration)
-19. [Settings Screen - Custom Card](Panduan-Settings-Screen-–-Custom-Card)
-20. [Deposit Screen Customization](Panduan-Deposit-Screen-Customization)
-21. [Bantuan Screen Configuration](Panduan-Bantuan-Screen-Configuration)
+18. [Kustomisasi WebReport Login](Panduan-Kustomisasi-WebReport-Login)
+19. [Profile Screen Configuration](Panduan-Profile-Screen-Configuration)
+20. [Settings Screen - Custom Card](Panduan-Settings-Screen-–-Custom-Card)
+21. [Deposit Screen Customization](Panduan-Deposit-Screen-Customization)
+22. [Bantuan Screen Configuration](Panduan-Bantuan-Screen-Configuration)
 
 ---
 

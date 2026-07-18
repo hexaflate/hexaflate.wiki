@@ -127,28 +127,34 @@
       "order": 6
     },
     {
+      "file": "Panduan-Kustomisasi-WebReport-Login.md",
+      "title": "Panduan Kustomisasi WebReport Login",
+      "description": "Kustomisasi total halaman login WebReport dengan HTML/CSS/JS atau framework",
+      "order": 7
+    },
+    {
       "file": "Panduan-Profile-Screen-Configuration.md",
       "title": "Panduan Profile Screen Configuration",
       "description": "Konfigurasi tampilan profile screen",
-      "order": 7
+      "order": 8
     },
     {
       "file": "Panduan-Settings-Screen-\u2013-Custom-Card.md",
             "title": "Panduan Settings Screen \u2013 Custom Card",
       "description": "Kustomisasi settings screen dengan custom card",
-      "order": 8
+      "order": 9
     },
     {
       "file": "Panduan-Deposit-Screen-Customization.md",
       "title": "Panduan Deposit Screen Customization",
       "description": "Kustomisasi tampilan deposit screen",
-      "order": 9
+      "order": 10
     },
     {
       "file": "Panduan-Bantuan-Screen-Configuration.md",
       "title": "Panduan Bantuan Screen Configuration",
       "description": "Konfigurasi tampilan bantuan screen",
-      "order": 10
+      "order": 11
     }
   ],
   "content": [
