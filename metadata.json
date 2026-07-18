@@ -1,4 +1,12 @@
 {
+  "_segments": {
+    "overview": { "label": "Pengenalan", "order": 0 },
+    "setup": { "label": "Setup & Deployment", "order": 1 },
+    "configuration": { "label": "Konfigurasi Aplikasi", "order": 2 },
+    "content": { "label": "Manajemen & Konten", "order": 3 },
+    "developer": { "label": "Developer & Extension", "order": 4 },
+    "legal": { "label": "Legal", "order": 5 }
+  },
   "overview": [
     {
       "file": "Home.md",
