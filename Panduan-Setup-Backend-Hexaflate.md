@@ -3,12 +3,14 @@
 Menjalankan backend Hexaflate.
 
 ## Prasyarat
+
 - SQL Server dengan database Otomax
 - Token dari [portal.hexaflate.com](https://portal.hexaflate.com)
+- Redis server 6+ (cache dan session management)
 
 ## Konfigurasi Server
 
-Login ke portal.hexaflate.com dan atur di menu Server Config:
+Login ke portal.hexaflate.com dan atur di menu **Server Config**:
 
 ### SQL Server
 ```
@@ -20,12 +22,39 @@ SQL_SERVER_PASSWORD=YourStrong@Passw0rd
 SQL_SERVER_ENCRYPT=False
 ```
 
+### Redis
+```
+REDIS_URL=redis://your-redis-host:6379
+```
+
+| Skenario | Contoh REDIS_URL |
+|---|---|
+| Redis di server yang sama (Linux) | `redis://172.17.0.1:6379` |
+| Redis di server yang sama (Windows Docker Desktop) | `redis://host.docker.internal:6379` |
+| Redis dengan password | `redis://:password@host:6379` |
+| Redis server eksternal | `redis://host:6379` |
+
 ### Server
 ```
 PORT=7630
 REST_HTTP_ADDRESSES=https://web.example.com
 CORS_ALLOWED_ORIGINS=https://web.example.com
 ```
+
+### S3 Storage (Opsional — untuk multi-cluster)
+
+Hanya diperlukan jika menjalankan banyak instance backend. Single instance bisa lewati.
+
+```
+S3_ENABLED=false
+S3_BUCKET=hexaflate
+S3_REGION=us-east-1
+S3_ACCESS_KEY_ID=your-access-key
+S3_SECRET_ACCESS_KEY=your-secret-key
+S3_ENDPOINT=http://192.168.1.100:9000
+```
+
+**Catatan:** Kosongkan `S3_ENDPOINT` jika menggunakan AWS S3. Bucket harus sudah dibuat sebelumnya.
 
 ## Opsi 1: Binary Release
 
@@ -55,7 +84,7 @@ Jalankan beberapa instance dengan port berbeda:
 ./hexdial-api --token YOUR_TOKEN --port 3002 &
 ```
 
-Leader election otomatis via Redis - instance pertama jadi leader.
+Leader election otomatis via Redis — instance pertama jadi leader.
 
 ## Opsi 2: Docker
 
@@ -76,47 +105,28 @@ Contoh dengan custom port:
 docker run -d --name hexaflate -p 3000:3000 hexaflate/hexaflate:latest --token YOUR_TOKEN --port 3000
 ```
 
-## Flags & Environment Variables (Optional)
+## Flags & Environment Variables
 
 | Flag | ENV | Default | Keterangan |
 |------|-----|---------|------------|
-| `--token <value>` | `TOKEN` | - | Authentication token (wajib) |
+| `--token <value>` | `TOKEN` | — | Authentication token (wajib) |
 | `--bind <address>` | `BIND` | `0.0.0.0` | Bind address |
 | `--port <port>` | `PORT` | dari config | Port number |
-| `--ping` | - | - | Test Redis dan exit |
+| `--ping` | — | — | Test Redis dan exit |
 
-Prioritas: Flag > ENV > Firestore config
-
-**Contoh (binary):**
-```bash
-./hexdial-api --token YOUR_TOKEN --bind 127.0.0.1 --port 3000
-
-# Via environment
-PORT=3000 BIND=127.0.0.1 ./hexdial-api --token YOUR_TOKEN
-```
+Prioritas: Flag > ENV > Firestore config.
 
 ## Login Web Report
 
-Login web report di browser 'http://localhost:7630' untuk inisiasi akun admin.
+Buka `http://localhost:7630` di browser untuk inisiasi akun admin.
 
-## Whitelist Hexaflate firewall
+## Firewall
 
-### Windows
-
-**CMD (Admin):**
-
-```bash
-netsh advfirewall firewall add rule name="Allow 7630" dir=in action=allow protocol=TCP localport=7630
-```
-
-### Linux
-
+Pastikan port yang digunakan (default: 7630) terbuka di firewall:
 ```bash
 sudo ufw allow 7630/tcp
 ```
 
 ## Langkah Selanjutnya
-1. [Setup Cloudflare Tunnel](Panduan-Setup-Cloudflare-Tunnel) atau [Nginx Proxy Manager](Panduan-Setup-Nginx-Proxy-Manager)
-2. [Build Aplikasi](Panduan-Build-Aplikasi-Hexaflate)
 
-
+[Build Aplikasi](Panduan-Build-Aplikasi-Hexaflate)
