@@ -24,7 +24,7 @@ https://backend-domain-anda.com/v1/products?limit=100&search_term=telkomsel
 
 ## Header Umum
 
-Semua endpoint REST publik saat ini berada di bawah `/v1`. Header legacy seperti `X-Token`, `Session-Key`, `Auth-Seed`, dan `X-Firebase-Appcheck` tidak dipakai sebagai header publik di `/v1`. Gunakan satu header `Authorization`.
+Semua endpoint REST publik saat ini berada di bawah `/v1`. Header legacy seperti `X-Token`, `Session-Key`, `Auth-Seed` tidak dipakai sebagai header publik di `/v1`. Gunakan satu header `Authorization`.
 
 Untuk endpoint yang membutuhkan user session:
 
@@ -32,30 +32,16 @@ Untuk endpoint yang membutuhkan user session:
 Authorization: <backend-x-token>:<identifier>:<key>
 ```
 
-Untuk endpoint yang juga membutuhkan Firebase App Check, gabungkan token App Check sebagai bagian keempat:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
 Format alternatif yang juga diterima adalah Base64 dari nilai di atas:
 
 ```http
-Authorization: Bearer <base64-backend-x-token-identifier-key-appcheck>
+Authorization: Bearer <base64(backend-x-token-identifier-key)>
 ```
 
 Untuk fase login dan OTP, credential belum lengkap. Gunakan pola berikut:
 
 ```http
 Authorization: <backend-x-token>
-```
-
-Saat mengirim OTP ke endpoint authenticate, login baru menghasilkan `identifier`, sedangkan `key` baru tersedia setelah OTP berhasil diverifikasi. Kirim `identifier` terpisah atau sebagai bagian kedua Authorization:
-
-```http
-Authorization: <backend-x-token>:<identifier>
-AppCheck: <firebase-app-check-token>
 ```
 
 Endpoint monitoring seperti `/health` dan `/analytics/*` berada di root backend, bukan `/v1`, dan tidak membutuhkan header session.
@@ -70,7 +56,7 @@ Extension Hexaflate umumnya dibuka melalui menu dengan route WebView. Jadi exten
 
 Di admin panel, buka konfigurasi menu WebView, lalu isi URL dan Custom Headers. Placeholder bisa dipasang di URL maupun header. Saat user membuka WebView, aplikasi mengganti placeholder tersebut dengan nilai session/user yang sedang aktif.
 
-Peringatan: placeholder sensitif seperti `{{identifier}}`, `{{key}}`, `{{app_check_token}}`, dan `{{x_token}}` hanya boleh dikirim ke URL/domain yang dikenal dan dipercaya. Jangan memasang sensitive header atau query parameter pada URL acak, URL milik pihak yang tidak diverifikasi, atau halaman yang bisa diubah oleh pihak lain.
+Peringatan: placeholder sensitif seperti `{{identifier}}`, `{{key}}`, dan `{{x_token}}` hanya boleh dikirim ke URL/domain yang dikenal dan dipercaya. Jangan memasang sensitive header atau query parameter pada URL acak, URL milik pihak yang tidak diverifikasi, atau halaman yang bisa diubah oleh pihak lain.
 
 Placeholder penting untuk extension:
 
@@ -78,7 +64,6 @@ Placeholder penting untuk extension:
 |---|---|
 | `{{identifier}}` | Identifier user aktif. |
 | `{{key}}` | Key session user aktif. |
-| `{{app_check_token}}` | Firebase App Check token dari aplikasi. |
 | `{{x_token}}` | Token backend untuk bagian pertama Authorization. |
 | `{{user_id}}` atau `{{kode}}` | ID/kode user. |
 | `{{nama}}` | Nama user/toko. |
@@ -91,7 +76,7 @@ Placeholder penting untuk extension:
 Contoh mengirim credential lewat URL:
 
 ```text
-https://extension.example.com/start?user_id={{kode}}&identifier={{identifier}}&key={{key}}&app_check={{app_check_token}}
+https://extension.example.com/start?user_id={{kode}}&identifier={{identifier}}&key={{key}}
 ```
 
 Contoh mengirim credential lewat Custom Headers:
@@ -99,7 +84,7 @@ Contoh mengirim credential lewat Custom Headers:
 ```json
 {
   "X-User-ID": "{{kode}}",
-  "Authorization": "{{x_token}}:{{identifier}}:{{key}}:{{app_check_token}}"
+  "Authorization": "{{x_token}}:{{identifier}}:{{key}}"
 }
 ```
 
@@ -220,209 +205,6 @@ Response example:
     "kode_reseller": "RS001"
   }
 ]
-```
-
-### PATCH /updateinfo
-
-Mengubah informasi profil user. Semua field body bersifat optional; kirim hanya field yang ingin diubah.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Request:
-
-```http
-PATCH /updateinfo HTTP/1.1
-```
-
-Body:
-
-```json
-{
-  "nama_toko": "Toko Baru",
-  "nama_pemilik": "Budi Santoso",
-  "email": "budi.santoso@example.com",
-  "alamat": "Jl. Baru No. 10"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "User information updated successfully"
-}
-```
-
-### POST /addsender
-
-Menambahkan nomor sender ke akun user. OTP harus sudah tersedia dari flow aplikasi yang berlaku.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Request:
-
-```http
-POST /addsender HTTP/1.1
-```
-
-Body:
-
-```json
-{
-  "number": "628123456789",
-  "otp": "123456"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Nomor berhasil ditambahkan"
-}
-```
-
-Error response examples:
-
-```json
-{
-  "success": false,
-  "message": "OTP tidak valid"
-}
-```
-
-```json
-{
-  "success": false,
-  "message": "Nomor HP sudah terdaftar di akun lain"
-}
-```
-
----
-
-## PIN
-
-### POST /invokepin
-
-Meminta PIN untuk nomor milik user. Nomor harus terdaftar pada akun session tersebut.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "number": "628123456789"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "PIN sent successfully"
-}
-```
-
-Error response example:
-
-```json
-{
-  "success": false,
-  "message": "Number not registered for this user"
-}
-```
-
-### POST /validatepin
-
-Memvalidasi PIN user.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "pin": "123456"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "PIN is valid"
-}
-```
-
-Invalid response example:
-
-```json
-{
-  "success": false,
-  "message": "Invalid PIN"
-}
-```
-
-### POST /changepin
-
-Mengubah PIN user. PIN harus 6 digit angka.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "pin": "654321"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "PIN updated successfully"
-}
-```
-
-Invalid response example:
-
-```json
-{
-  "success": false,
-  "message": "PIN must be 6 digits"
-}
 ```
 
 ---
@@ -547,120 +329,6 @@ Response example:
 ---
 
 ## Transaksi
-
-### POST /check
-
-Melakukan pengecekan produk/tagihan sebelum transaksi.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "product": "PLNPOSTPAID",
-  "destination": "535312345678",
-  "val": "optional_value"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Check successful",
-  "data": {
-    "destination": "535312345678",
-    "product": "PLNPOSTPAID",
-    "customer_name": "BUDI",
-    "amount": 150000,
-    "admin": 2500,
-    "total": 152500
-  }
-}
-```
-
-### POST /trx
-
-Membuat transaksi produk.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "combo_code": null,
-  "destination": "628123456789",
-  "last_destination": null,
-  "product": "TSEL10",
-  "trxid": "100001",
-  "val": null
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Transaction submitted",
-  "data": {
-    "kode": "1234567890",
-    "trxid": "100001",
-    "status": "PENDING",
-    "product": "TSEL10",
-    "destination": "628123456789"
-  }
-}
-```
-
-### POST /combotrx
-
-Membuat transaksi combo. Beberapa flow memakai header tambahan `Product`.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Product: <kode-produk>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "destination": "628123456789",
-  "product": "TSEL10",
-  "trxid": "100002",
-  "val": "optional_value"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Combo transaction submitted",
-  "data": {
-    "trxid": "100002",
-    "status": "PENDING"
-  }
-}
-```
 
 ### GET /history
 
@@ -790,40 +458,6 @@ Response example:
 
 ## Tiket Deposit
 
-### POST /tiket
-
-Membuat tiket deposit.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "nominal": 100000
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Tiket berhasil dibuat",
-  "data": {
-    "kode_tiket": "TKT12345",
-    "nominal": 100000,
-    "total_transfer": 100123,
-    "status": "PENDING"
-  }
-}
-```
-
 ### GET /tiketstatus
 
 Mengecek status tiket deposit.
@@ -864,12 +498,18 @@ Response example:
 
 ### GET /balanceid
 
-Mengambil saldo user.
+Menampilkan saldo dan ID user.
 
 Headers:
 
 ```http
 Authorization: <backend-x-token>:<identifier>:<key>
+```
+
+Request:
+
+```http
+GET /balanceid HTTP/1.1
 ```
 
 Response example:
@@ -878,40 +518,6 @@ Response example:
 {
   "balance": 1250000,
   "id": "RS001"
-}
-```
-
-### POST /balancetransfer
-
-Transfer saldo ke reseller lain.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "destination": "RS002",
-  "val": "100000"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Balance transfer submitted",
-  "data": {
-    "destination": "RS002",
-    "amount": 100000,
-    "status": "PENDING"
-  }
 }
 ```
 
@@ -978,38 +584,6 @@ Response example:
 }
 ```
 
-### POST /poinexchange
-
-Menukar poin.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "poin": 1000
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Poin exchange submitted",
-  "data": {
-    "poin": 1000,
-    "status": "PENDING"
-  }
-}
-```
-
 ### GET /poininfo
 
 Mengambil informasi aturan penukaran poin.
@@ -1039,34 +613,6 @@ Headers:
 
 ```http
 Authorization: <backend-x-token>:<identifier>:<key>
-```
-
-Response example:
-
-```json
-{
-  "id": "RS001",
-  "komisi": 50000
-}
-```
-
-### POST /tukarkomisi
-
-Menukar komisi.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "val": "50000"
-}
 ```
 
 Response example:
@@ -1105,38 +651,6 @@ Response example:
 ]
 ```
 
-### POST /hadiah_exchange
-
-Menukar hadiah.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "hadiah_id": 1
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Hadiah exchange submitted",
-  "data": {
-    "hadiah_id": 1,
-    "status": "PENDING"
-  }
-}
-```
-
 ### GET /check_exchanged_hadiah
 
 Mengecek hadiah yang sudah ditukar user.
@@ -1164,38 +678,9 @@ Response example:
 
 ## Referral dan Downline
 
-### POST /refreg
-
-Mendaftarkan kode referral.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "referral": "REFCODE123",
-  "markup": 5
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Referral registered successfully"
-}
-```
-
 ### GET /referral
 
-Mengambil daftar kode referral user.
+Mengambil daftar kode referral.
 
 Headers:
 
@@ -1213,34 +698,6 @@ Response example:
     "markup": 5
   }
 ]
-```
-
-### POST /refdel
-
-Menghapus kode referral.
-
-Headers:
-
-```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
-Content-Type: application/json
-```
-
-Body:
-
-```json
-{
-  "referral": "REFCODE123"
-}
-```
-
-Response example:
-
-```json
-{
-  "success": true,
-  "message": "Referral deleted successfully"
-}
 ```
 
 ### GET /listDownline
@@ -1309,7 +766,7 @@ Menambahkan data piutang customer.
 Headers:
 
 ```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>
 Content-Type: application/json
 ```
 
@@ -1439,7 +896,7 @@ Menambahkan catatan bookkeeping.
 Headers:
 
 ```http
-Authorization: <backend-x-token>:<identifier>:<key>:<firebase-app-check-token>
+Authorization: <backend-x-token>:<identifier>:<key>
 Content-Type: application/json
 ```
 
@@ -1768,14 +1225,12 @@ Response example:
 ```js
 const baseUrl = "https://backend-domain-anda.com/v1";
 
-function authorizationHeader({ appCheckToken } = {}) {
+function authorizationHeader() {
   const parts = [
     process.env.HEXAFLATE_X_TOKEN,
     process.env.HEXAFLATE_IDENTIFIER,
     process.env.HEXAFLATE_KEY,
   ];
-
-  if (appCheckToken) parts.push(appCheckToken);
   return parts.join(":");
 }
 
@@ -1783,9 +1238,7 @@ async function api(path, options = {}) {
   const response = await fetch(baseUrl + path, {
     ...options,
     headers: {
-      "Authorization": authorizationHeader({
-        appCheckToken: process.env.HEXAFLATE_APP_CHECK_TOKEN,
-      }),
+      "Authorization": authorizationHeader(),
       "Content-Type": "application/json",
       ...options.headers,
     },
