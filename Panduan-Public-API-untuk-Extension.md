@@ -40,7 +40,7 @@ Authorization: Bearer <base64(backend-x-token-identifier-key)>
 
 Extension mendapatkan `identifier` dan `key` dari WebView encrypted authorization yang dikirim oleh aplikasi saat membuka WebView extension (lihat bagian selanjutnya).
 
-Endpoint monitoring seperti `/health` dan `/analytics/*` berada di root backend, bukan `/v1`, dan tidak membutuhkan header session.
+Endpoint monitoring seperti `/health` berada di root backend, bukan `/v1`, dan tidak membutuhkan header session.
 
 Untuk extension third-party, pola yang disarankan adalah extension menerima identitas user dari WebView encrypted authorization, lalu backend extension memanggil API Hexaflate hanya jika memang diberi akses oleh owner server.
 
@@ -800,9 +800,9 @@ Response example:
 
 ---
 
-## Health dan Analytics
+## Health
 
-Endpoint di bagian ini umumnya tidak membutuhkan session header.
+Endpoint monitoring berada di root backend, bukan `/v1`, dan tidak membutuhkan header session.
 
 ### GET /health
 
@@ -814,139 +814,6 @@ Response example:
 {
   "status": "healthy",
   "timestamp": "2026-06-27T10:00:00Z"
-}
-```
-
-### GET /health/db
-
-Health check database.
-
-Response example:
-
-```json
-{
-  "status": "healthy",
-  "database": "connected"
-}
-```
-
-### GET /health/leader
-
-Status leader cluster.
-
-Response example:
-
-```json
-{
-  "is_leader": true,
-  "server_id": "hostname:8080",
-  "message": "This server is the cluster leader"
-}
-```
-
-### GET /health/pool
-
-Status pool koneksi database.
-
-Response example:
-
-```json
-{
-  "pool_size": 20,
-  "active": 3,
-  "idle": 17
-}
-```
-
-### GET /health/stats
-
-Statistik request backend.
-
-Response example:
-
-```json
-{
-  "total_requests": 12000,
-  "requests_per_minute": 80,
-  "uptime_seconds": 86400
-}
-```
-
-### GET /analytics/sessions
-
-Statistik session per bulan.
-
-Query parameters:
-
-| Parameter | Tipe | Wajib | Keterangan |
-|---|---|---:|---|
-| `year` | number | Tidak | Tahun, contoh `2026`. |
-| `month` | number | Tidak | Bulan `1-12`. |
-
-Response example:
-
-```json
-{
-  "success": true,
-  "data": {
-    "year": 2026,
-    "month": 6,
-    "mobile_app_sessions": 145,
-    "total_sessions": 523
-  }
-}
-```
-
-### GET /analytics/transactions
-
-Statistik transaksi per bulan.
-
-Query parameters:
-
-| Parameter | Tipe | Wajib | Keterangan |
-|---|---|---:|---|
-| `year` | number | Tidak | Tahun. |
-| `month` | number | Tidak | Bulan. |
-
-Response example:
-
-```json
-{
-  "success": true,
-  "data": {
-    "year": 2026,
-    "month": 6,
-    "total_transactions": 2400,
-    "successful_transactions": 2300,
-    "failed_transactions": 100
-  }
-}
-```
-
-### GET /analytics/monthly-summary
-
-Ringkasan analytics bulanan. Jika `month` tidak dikirim, response dapat berisi ringkasan 12 bulan dalam tahun tersebut.
-
-Query parameters:
-
-| Parameter | Tipe | Wajib | Keterangan |
-|---|---|---:|---|
-| `year` | number | Tidak | Tahun. |
-| `month` | number | Tidak | Bulan tertentu. |
-
-Response example:
-
-```json
-{
-  "success": true,
-  "data": [
-    {
-      "year": 2026,
-      "month": 6,
-      "sessions": 523,
-      "transactions": 2400
-    }
-  ]
 }
 ```
 
