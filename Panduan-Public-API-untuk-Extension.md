@@ -38,11 +38,7 @@ Format alternatif yang juga diterima adalah Base64 dari nilai di atas:
 Authorization: Bearer <base64(backend-x-token-identifier-key)>
 ```
 
-Untuk fase login dan OTP, credential belum lengkap. Gunakan pola berikut:
-
-```http
-Authorization: <backend-x-token>
-```
+Extension mendapatkan `identifier` dan `key` dari WebView encrypted authorization yang dikirim oleh aplikasi saat membuka WebView extension (lihat bagian selanjutnya).
 
 Endpoint monitoring seperti `/health` dan `/analytics/*` berada di root backend, bukan `/v1`, dan tidak membutuhkan header session.
 
@@ -110,7 +106,7 @@ Pola response gagal yang umum:
 ```json
 {
   "success": false,
-  "message": "Invalid PIN"
+  "message": "Not found"
 }
 ```
 
@@ -131,15 +127,9 @@ Untuk transaksi, jangan retry otomatis hanya karena timeout. Cek status transaks
 
 ## ID Transaksi
 
-Untuk `/trx` dan `/combotrx`, kirim `trxid` sederhana berupa angka. Field ini menerima string, tetapi gunakan angka sederhana untuk menghindari error integrasi.
+Untuk membuat transaksi dari extension, endpoint transaksi dapat diakses melalui API internal server. Hubungi owner server untuk detail implementasi transaksi dari sisi extension.
 
 `trxid` dipakai backend untuk mendeteksi transaksi berulang. Jika `trxid` yang sama dikirim lagi untuk kombinasi transaksi yang sama, misalnya produk dan nomor tujuan yang sama, backend akan menolak transaksi tersebut.
-
-Contoh format aman:
-
-```text
-100001
-```
 
 Simpan `trxid` di database extension sebelum memanggil API. Untuk transaksi baru, naikkan angka tersebut. Jika request timeout, gunakan `trxid` tersebut untuk rekonsiliasi, bukan membuat transaksi baru tanpa pengecekan.
 
