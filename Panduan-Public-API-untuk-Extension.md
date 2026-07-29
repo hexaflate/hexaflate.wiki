@@ -157,13 +157,13 @@ Response example:
 
 ```json
 {
-  "kode": "RS001",
-  "nama": "Toko Contoh",
-  "nama_pemilik": "Budi",
-  "alamat": "Jl. Contoh No. 1",
-  "email": "budi@example.com",
-  "saldo": 1250000,
-  "kode_level": "DLR"
+  "kode": "OX17",
+  "nama": "OX RELOAD",
+  "nama_pemilik": null,
+  "alamat": "Pdg",
+  "email": null,
+  "saldo": 2516,
+  "kode_level": "MBK00"
 }
 ```
 
@@ -190,9 +190,14 @@ Response example:
 ```json
 [
   {
-    "pengirim": "08123456789",
+    "pengirim": "+62852656356582",
     "tipe_pengirim": "S",
-    "kode_reseller": "RS001"
+    "kode_reseller": "OX01"
+  },
+  {
+    "pengirim": "+6285215258485",
+    "tipe_pengirim": "W",
+    "kode_reseller": "OX17"
   }
 ]
 ```
@@ -232,21 +237,36 @@ Response example:
 ```json
 [
   {
-    "kode": "TSEL10",
-    "nama": "Telkomsel 10.000",
-    "harga_jual": 10500,
-    "harga_final": 10700,
+    "kode": "SCH10",
+    "nama": "Telkomsel10",
+    "harga_jual": 10120,
     "aktif": 1,
     "gangguan": 0,
-    "kode_operator": "TELKOMSEL",
+    "kode_operator": "S",
     "kosong": 0,
-    "harga_tetap": 0,
-    "sms_end_user": 1,
+    "harga_tetap": 1,
+    "sms_end_user": 0,
     "postpaid": 0,
     "poin": 0,
     "rumus_harga": 0,
-    "qty": "1",
+    "qty": null,
     "operator_nama": "Telkomsel"
+  },
+  {
+    "kode": "DNF200",
+    "nama": "DANA 200.000",
+    "harga_jual": 200084,
+    "aktif": 1,
+    "gangguan": 0,
+    "kode_operator": "DANA",
+    "kosong": 0,
+    "harga_tetap": 1,
+    "sms_end_user": 0,
+    "postpaid": 0,
+    "poin": 0,
+    "rumus_harga": 0,
+    "qty": null,
+    "operator_nama": "DANA"
   }
 ]
 ```
