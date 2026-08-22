@@ -13,14 +13,14 @@ Menjalankan backend Hexaflate.
 Login ke portal.hexaflate.com dan atur di menu **Server Config**:
 
 ### SQL Server
+
+Koneksi database Otomax dan Hexaflate menggunakan connection string:
 ```
-SQL_SERVER_HOST=localhost
-SQL_SERVER_PORT=1433
-SQL_SERVER_DATABASE=otomax_db
-SQL_SERVER_USER=sa
-SQL_SERVER_PASSWORD=YourStrong@Passw0rd
-SQL_SERVER_ENCRYPT=False
+SQL_SERVER_OTOMAX=Server=localhost,1433;Database=otomax;User Id=sa;Password=YourStrong@Passw0rd;Encrypt=false;TrustServerCertificate=true;Application Name=hexcate;
+SQL_SERVER_HEXAFLATE=Server=localhost,1433;Database=hexaflate;User Id=sa;Password=YourStrong@Passw0rd;Encrypt=false;TrustServerCertificate=true;Application Name=hexcate;
 ```
+
+Sesuaikan `Server`, `Database`, `User Id`, dan `Password` dengan environment masing-masing.
 
 ### Redis
 ```
